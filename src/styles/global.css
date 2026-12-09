@@ -1,0 +1,881 @@
+/* =========================================================
+   פורטפוליו — אוריאל בן מרקו
+   1. פונטים  2. משתני עיצוב  3. בסיס  4. כפתורים
+   5. ניווט  6. הירו  7. פס מילים  8. עבודות  9. עליי
+   10. צור קשר  11. פוטר  12. מובייל ונגישות
+   ========================================================= */
+
+/* ---------- 1. פונטים מקומיים (בלי תלות בגוגל בזמן ריצה) ---------- */
+@font-face {
+  font-family: 'Heebo';
+  src: url('/fonts/heebo-hebrew.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Heebo';
+  src: url('/fonts/heebo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+/* ---------- 2. משתני עיצוב ---------- */
+:root {
+  --bg: #08090a;
+  --card: #101214;
+  --ink: #f3f0e9;
+  --muted: rgba(243, 240, 233, 0.62);
+  --line: rgba(243, 240, 233, 0.12);
+  --accent: #c8ff4d;
+
+  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-3: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
+  --display: clamp(2.7rem, 1.1rem + 8.2vw, 7.4rem);
+
+  --pad: clamp(1.15rem, 4vw, 3.5rem);
+  --nav-h: 68px;
+}
+
+/* ---------- 3. בסיס ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: #08090a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #08090a;
+  padding: 0.7rem 1.1rem;
+  font-weight: 700;
+  border-radius: 0 0 12px 12px;
+}
+.skip:focus {
+  inset-inline-start: 1rem;
+}
+
+/* ---------- 4. כפתורים ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.85rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.btn--primary {
+  background: var(--accent);
+  color: #08090a;
+}
+.btn--primary:hover {
+  background: #d7ff74;
+  transform: translateY(-2px);
+}
+.btn--ghost {
+  border-color: var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+.btn--ghost:hover {
+  border-color: rgba(200, 255, 77, 0.55);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.btn--sm {
+  padding: 0.55rem 0.95rem;
+  font-size: 0.85rem;
+}
+.btn--lg {
+  padding: 1.05rem 1.7rem;
+  font-size: 1.02rem;
+}
+
+/* ---------- 5. ניווט ---------- */
+.nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+.nav--scrolled {
+  background: rgba(8, 9, 10, 0.74);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--nav-h);
+}
+.nav__progress {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  opacity: 0.9;
+}
+[dir='ltr'] .nav__progress {
+  transform-origin: left;
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  margin-inline-end: auto;
+  min-width: 0;
+}
+.nav__mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #08090a;
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+.nav__name {
+  display: none;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 560px) {
+  .nav__name {
+    display: block;
+  }
+}
+.nav__links {
+  display: none;
+  gap: 1.4rem;
+}
+.nav__links a {
+  color: rgba(243, 240, 233, 0.72);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.nav__links a:hover {
+  color: var(--ink);
+}
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: rgba(243, 240, 233, 0.8);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.chip:hover {
+  border-color: rgba(200, 255, 77, 0.5);
+  color: var(--accent);
+}
+.chip--lang {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 6. הירו ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(var(--nav-h) + clamp(2.5rem, 9vw, 6rem)) clamp(2.5rem, 9vw, 5.5rem);
+}
+.hero__glow {
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-start: -10%;
+  width: 80vw;
+  height: 80vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle, rgba(200, 255, 77, 0.16), transparent 62%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.hero__inner {
+  position: relative;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 233, 0.6);
+  margin-bottom: clamp(1rem, 3vw, 1.6rem);
+}
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(243, 240, 233, 0.4);
+  box-shadow: 0 0 0 0 rgba(200, 255, 77, 0.5);
+}
+.pulse--accent {
+  background: var(--accent);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 255, 77, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(200, 255, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 255, 77, 0);
+  }
+}
+
+.hero__title {
+  font-size: var(--display);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(1.2rem, 4vw, 2rem);
+}
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.06em;
+}
+.hero__line > span {
+  display: block;
+}
+.hero__lead {
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 0.96rem + 0.45vw, 1.22rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: clamp(1.5rem, 4vw, 2.2rem);
+}
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: clamp(1.5rem, 4vw, 2.2rem);
+  font-size: 0.85rem;
+  color: rgba(243, 240, 233, 0.55);
+}
+
+/* ---------- 7. פס מילים ---------- */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 0.85rem;
+  background: rgba(255, 255, 255, 0.015);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-inline-end: 2rem;
+  font-size: clamp(1.05rem, 3.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgba(243, 240, 233, 0.42);
+  white-space: nowrap;
+}
+.marquee__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+/* ---------- 8. עבודות ---------- */
+.section {
+  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+}
+.section__head {
+  margin-bottom: clamp(1.6rem, 4.5vw, 2.8rem);
+}
+.kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+.section__title {
+  font-size: var(--step-3);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.section__note {
+  margin-top: 1.6rem;
+  font-size: 0.9rem;
+  color: rgba(243, 240, 233, 0.5);
+}
+
+.work__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vw, 2.4rem);
+}
+.work__counter {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(243, 240, 233, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.work__viewport {
+  overflow: hidden;
+}
+.work__track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.9rem, 2.4vw, 1.4rem);
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* מצב אופקי: הסקשן ננעל והמסילה נעה הצידה עם הגלילה */
+.work--h {
+  height: 100vh;
+  min-height: 600px;
+  padding-block: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.9rem, 2.6vh, 1.8rem);
+  overflow: hidden;
+}
+.work--h .work__head {
+  margin-bottom: 0;
+}
+.work--h .work__counter {
+  display: inline;
+}
+.work--h .work__track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.work--h .card {
+  flex: 0 0 auto;
+  width: min(1120px, 86vw);
+  height: min(46vh, 420px);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+.work--h .card__media {
+  aspect-ratio: auto;
+  height: 100%;
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--line);
+  place-items: initial;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: clamp(1.1rem, 2vw, 1.8rem);
+}
+.work--h .card__index {
+  position: absolute;
+  inset-block-start: clamp(0.8rem, 2vw, 1.6rem);
+  inset-inline-end: clamp(1rem, 2vw, 1.8rem);
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+.work--h .card__kind {
+  position: static;
+  order: 1;
+  margin-bottom: 0.5rem;
+}
+.work--h .card__ph {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  white-space: nowrap;
+  color: rgba(243, 240, 233, 0.28);
+}
+.work--h .card__body {
+  justify-content: space-between;
+  padding: clamp(1.2rem, 2.2vw, 2rem);
+}
+.work--h .card__eyebrow {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.work--h .card__kind {
+  display: none;
+}
+.work--h .card__title {
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1.05;
+}
+.work--h .card__desc {
+  font-size: 0.98rem;
+}
+.work--h .tags {
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.work--h .section__note {
+  margin-top: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+.card:hover {
+  border-color: rgba(200, 255, 77, 0.38);
+  transform: translateY(-3px);
+}
+.card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(120% 120% at 18% 0%, rgba(200, 255, 77, 0.16), transparent 58%),
+    linear-gradient(160deg, #16191c, #0b0d0f);
+}
+.card__chrome {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-start: 0.9rem;
+  display: flex;
+  gap: 0.3rem;
+}
+.card__chrome i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(243, 240, 233, 0.22);
+}
+.card__index {
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: rgba(243, 240, 233, 0.13);
+  line-height: 1;
+}
+.card__ph {
+  margin-top: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(243, 240, 233, 0.35);
+}
+.card__eyebrow {
+  display: none;
+}
+.card__kind {
+  position: absolute;
+  inset-block-end: 0.9rem;
+  inset-inline-start: 0.95rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 233, 0.5);
+}
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+  padding: clamp(1.1rem, 3vw, 1.45rem);
+}
+.card__title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.card__desc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+.tags li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.26rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: rgba(243, 240, 233, 0.72);
+}
+.card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.3rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.link:hover {
+  border-bottom-color: var(--accent);
+}
+.todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border: 1px dashed rgba(232, 200, 122, 0.5);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: #e8c87a;
+}
+.todo b {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.todo--sm {
+  padding: 0.16rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+/* ---------- 9. עליי ---------- */
+.w {
+  display: inline;
+}
+.about__grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 3rem);
+}
+.about__text p {
+  max-width: 62ch;
+  font-size: clamp(1rem, 0.96rem + 0.35vw, 1.14rem);
+  line-height: 1.75;
+  color: rgba(243, 240, 233, 0.8);
+}
+.about__text p + p {
+  margin-top: 1rem;
+}
+.facts {
+  border-top: 1px solid var(--line);
+}
+.facts__row {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 233, 0.45);
+}
+.facts dd {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+/* ---------- 10. צור קשר ---------- */
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.6rem, 6vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 140% at 82% 0%, rgba(200, 255, 77, 0.16), transparent 55%),
+    #0d0f11;
+}
+.panel__title {
+  font-size: var(--step-3);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.panel__lead {
+  max-width: 52ch;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.14rem);
+  line-height: 1.7;
+  color: rgba(243, 240, 233, 0.78);
+}
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+.panel__note {
+  margin-top: 1.1rem;
+  font-size: 0.84rem;
+  color: rgba(243, 240, 233, 0.48);
+}
+
+/* ---------- 11. פוטר ---------- */
+.footer {
+  padding-block: clamp(2.5rem, 7vw, 4rem) 2rem;
+  border-top: 1px solid var(--line);
+  background: #060708;
+}
+.footer__grid {
+  display: grid;
+  gap: 2rem;
+}
+.footer__name {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.footer__meta {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: rgba(243, 240, 233, 0.52);
+}
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.footer__links a {
+  font-size: 0.92rem;
+  color: rgba(243, 240, 233, 0.8);
+  text-decoration: none;
+}
+.footer__links a:hover {
+  color: var(--accent);
+}
+.a11y summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: rgba(243, 240, 233, 0.75);
+}
+.a11y p {
+  max-width: 46ch;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(243, 240, 233, 0.55);
+}
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  justify-content: space-between;
+  margin-top: clamp(2rem, 6vw, 3rem);
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: rgba(243, 240, 233, 0.42);
+}
+.footer__bottom a {
+  text-decoration: none;
+}
+.footer__bottom a:hover {
+  color: var(--accent);
+}
+
+/* ---------- 12. מסכים גדולים ונגישות ---------- */
+#work,
+#about,
+#contact {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+@media (min-width: 780px) {
+  .nav__links {
+    display: flex;
+  }
+}
+
+@media (min-width: 860px) {
+  .work__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about__grid {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: start;
+  }
+  .footer__grid {
+    grid-template-columns: 1.2fr 0.8fr 1.2fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1120px) {
+  .work__track {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
