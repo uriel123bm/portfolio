@@ -879,3 +879,32 @@ svg {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* תמונת פרויקט אמיתית (מגיעה מגיליון התוכן) ממלאת את אזור המדיה */
+.card__media--img {
+  background: #0b0d0f;
+}
+.card__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card__media--img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.18) 55%, rgba(10, 10, 11, 0.82) 100%);
+  pointer-events: none;
+}
+.card__media--img .card__index {
+  display: none;
+}
+.card__media--img .card__kind {
+  position: absolute;
+  inset-block-end: 0.95rem;
+  inset-inline-start: 1.1rem;
+  z-index: 1;
+}

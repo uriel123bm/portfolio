@@ -1,0 +1,126 @@
+{
+  "source": "sheet",
+  "fetchedAt": "2026-12-09T17:01:50.668Z",
+  "fields": {
+    "hero.eyebrow": {
+      "he": "פורטפוליו · 2026",
+      "en": "Portfolio · 2026"
+    },
+    "hero.line1": {
+      "he": "בונה אפליקציות",
+      "en": "I build web apps"
+    },
+    "hero.line2": {
+      "he": "ווב מקצה לקצה.",
+      "en": "end to end."
+    },
+    "hero.lead": {
+      "he": "בוגר מדעי המחשב עם התמחות ב-AI. React ו-TypeScript בצד הלקוח, Python בצד השרת, ומוצר שלם שעולה לאוויר: מהמסך הראשון ועד הדאטהבייס.",
+      "en": "Computer Science graduate with an AI specialization. React and TypeScript on the client, Python on the server, and a whole product that actually ships: from the first screen to the database."
+    },
+    "hero.cta": {
+      "he": "דברו איתי בוואטסאפ",
+      "en": "Message me on WhatsApp"
+    },
+    "hero.status": {
+      "he": "מחפש תפקיד ראשון בפיתוח",
+      "en": "Looking for a first developer role"
+    },
+    "meta.title": {
+      "he": "אוריאל בן מרקו — פורטפוליו",
+      "en": "Uriel Ben Marko — Portfolio"
+    },
+    "meta.description": {
+      "he": "אוריאל בן מרקו — בוגר מדעי המחשב (התמחות AI), בונה אפליקציות ווב מקצה לקצה ב-React, TypeScript ו-Python.",
+      "en": "Uriel Ben Marko — Computer Science graduate (AI specialization) building web apps end to end with React, TypeScript and Python."
+    },
+    "about.title": {
+      "he": "מי אני",
+      "en": "Who I am"
+    },
+    "about.paragraph1": {
+      "he": "בוגר B.Sc. במדעי המחשב עם התמחות בפיתוח AI, במכללה האקדמית אשקלון. את רוב מה שאני יודע עשיתי בפרויקטים: React בצד הלקוח, Python בצד השרת, ו-Docker ו-MongoDB בדרך.",
+      "en": "B.Sc. in Computer Science with a specialization in AI development, from Ashkelon Academic College. Most of what I know came from building things: React on the client, Python on the server, Docker and MongoDB along the way."
+    },
+    "about.paragraph2": {
+      "he": "במקביל ללימודים לימדתי Python בתוכנית ניצנים, ועבדתי כממלא מקום קצין מתקן במשמר בתי המשפט עם צוות של 15 אנשים. ללמד אנשים זה מה שלימד אותי להסביר קוד.",
+      "en": "Alongside my degree I taught Python in the Nitzanim program, and worked as an acting facility officer at the Israeli Court Guard with a team of 15 people. Teaching is what taught me to explain code."
+    },
+    "contact.title": {
+      "he": "בואו נדבר",
+      "en": "Let's talk"
+    },
+    "contact.lead": {
+      "he": "מחפשים מפתח ג'וניור, רוצים להתייעץ על פרויקט, או סתם לשאול שאלה? הוואטסאפ פתוח.",
+      "en": "Hiring a junior developer, need a second opinion on a project, or just have a question? WhatsApp is open."
+    },
+    "contact.waText": {
+      "he": "היי אוריאל, הגעתי מהפורטפוליו",
+      "en": "Hi Uriel, I found you through your portfolio"
+    },
+    "project1.name": {
+      "he": "מחשבון קלוריות",
+      "en": "Calorie Calculator"
+    },
+    "project1.kind": {
+      "he": "אפליקציית ווב",
+      "en": "Web app"
+    },
+    "project1.desc": {
+      "he": "אפליקציית תזונה בעברית עם מעקב יומי אחרי קלוריות, חלבון, מים וצעדים, מחשבון מתכונים שמזהה ערכים תזונתיים אוטומטית, ותוכנית קלוריות אישית לפי BMR/TDEE. React ו-TypeScript בצד הלקוח, FastAPI בשרת, התחברות עם JWT, ו-PWA שעובד גם בנייד.",
+      "en": "A Hebrew nutrition app with a daily tracker for calories, protein, water and steps, a recipe calculator that resolves nutrition values automatically, and a personal calorie plan from BMR/TDEE. React and TypeScript on the client, FastAPI on the server, JWT auth, and a PWA that works on mobile."
+    },
+    "project1.stack": {
+      "he": "React, TypeScript, FastAPI, PostgreSQL",
+      "en": "React, TypeScript, FastAPI, PostgreSQL"
+    },
+    "project1.live": {
+      "he": "https://calorie-calculato.vercel.app/",
+      "en": "https://calorie-calculato.vercel.app/"
+    },
+    "project1.repo": {
+      "he": "https://github.com/uriel123bm/Calorie_Calculato",
+      "en": "https://github.com/uriel123bm/Calorie_Calculato"
+    },
+    "project2.name": {
+      "he": "Together — יומן לזוגות",
+      "en": "Together — a calendar for couples"
+    },
+    "project2.kind": {
+      "he": "מוצר חי",
+      "en": "Live product"
+    },
+    "project2.desc": {
+      "he": "יומן משותף לזוגות שמרכז במקום אחד משמרות, שיעורים ותוכניות משותפות. ניהול אירועים אישיים ומשותפים, אירועים חוזרים, תזכורות והתראות על שינויים. React ו-TypeScript בצד הלקוח, FastAPI ו-PostgreSQL בשרת, Web Push להתראות, והכול ארוז ב-Docker.",
+      "en": "A shared calendar for couples that puts shifts, classes and shared plans in one place. Personal and shared events, recurring events, reminders and change notifications. React and TypeScript on the client, FastAPI and PostgreSQL on the server, Web Push for notifications, all of it running in Docker."
+    },
+    "project2.stack": {
+      "he": "React, TypeScript, FastAPI, PostgreSQL, Docker, Web Push",
+      "en": "React, TypeScript, FastAPI, PostgreSQL, Docker, Web Push"
+    },
+    "project2.live": {
+      "he": "https://togetherapp.ddnsfree.com",
+      "en": "https://togetherapp.ddnsfree.com"
+    },
+    "project2.image": {
+      "he": "https://drive.google.com/thumbnail?id=1ivQ6abzZXKZn_bGL1_t6Df9tm-I5S7Hp&sz=w1400",
+      "en": "https://drive.google.com/thumbnail?id=1ivQ6abzZXKZn_bGL1_t6Df9tm-I5S7Hp&sz=w1400"
+    },
+    "project3.name": {
+      "he": "זיהוי פנים",
+      "en": "Face Recognition"
+    },
+    "project3.kind": {
+      "he": "פרויקט בצוות",
+      "en": "Team project"
+    },
+    "project3.desc": {
+      "he": "מערכת לזיהוי פנים ב-Python ו-Django, שפיתחתי והובלתי בצוות של ארבעה סטודנטים.",
+      "en": "A face recognition system in Python and Django that I built and led with a team of four students."
+    },
+    "project3.stack": {
+      "he": "Python, Django",
+      "en": "Python, Django"
+    }
+  }
+}

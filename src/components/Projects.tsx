@@ -131,7 +131,7 @@ export function Projects() {
         <div className="work__track" ref={trackRef}>
           {t.projects.map((project, index) => (
             <article className="card" key={project.id}>
-              <div className="card__media">
+              <div className={`card__media${isFilled(project.image) ? ' card__media--img' : ''}`}>
                 <span className="card__chrome" aria-hidden="true">
                   <i />
                   <i />
@@ -140,7 +140,17 @@ export function Projects() {
                 <span className="card__index" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="card__ph">{t.work.shotPlaceholder}</span>
+                {isFilled(project.image) ? (
+                  <img
+                    className="card__shot"
+                    src={project.image}
+                    alt={`${project.name} — ${t.work.shotAlt}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="card__ph">{t.work.shotPlaceholder}</span>
+                )}
                 <span className="card__kind">{project.kind}</span>
               </div>
 
