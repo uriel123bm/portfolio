@@ -151,7 +151,7 @@ const base: Record<Lang, Content> = {
         id: 'calorie',
         name: 'מחשבון קלוריות ומעקב תזונתי',
         kind: 'מוצר עצמאי',
-        desc: 'אפליקציית ווב בעברית למעקב תזונתי יומי, שפותחה ומתוחזקת מקצה לקצה כמוצר עצמאי.',
+        desc: 'אפליקציה למעקב תזונתי יומי, שפותחה כמוצר עצמאי וניתנת להתקנה בנייד כ-PWA',
         bullets: [
           'האפליקציה מרכזת מעקב יומי אחר קלוריות, חלבון, פחמימות, שומן, שתייה וצעדים, ומציגה התקדמות מול יעד יומי.',
           'מחשבון מתכונים מנתח רכיבים ומחשב ערכים תזונתיים למנה ולמתכון כולו, ויעד קלורי אישי נגזר מנתוני המשתמש ורמת הפעילות (BMR/TDEE).',
@@ -197,7 +197,7 @@ const base: Record<Lang, Content> = {
         {
           label: 'השכלה',
           value:
-            'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון',
+            'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון\nLinux Admin | מכללת RT\nML-AI Developer | מכללת RT',
         },
         { label: 'עבודה עם אנשים', value: 'ממלא מקום מנהל - משמר בתי המשפט' },
         { label: 'שירות ללקוחות', value: 'נותן שירות בתחום הפיתוח אתרים ואוטומציות ללקוחות' },
@@ -293,7 +293,7 @@ const base: Record<Lang, Content> = {
         id: 'calorie',
         name: 'Calorie and nutrition tracker',
         kind: 'Independent product',
-        desc: 'A Hebrew web app for daily nutrition tracking, developed and maintained end to end as an independent product.',
+        desc: 'A daily nutrition tracking app, built as an independent product and installable on a phone as a PWA',
         bullets: [
           'The app brings daily tracking of calories, protein, carbohydrates, fat, water and steps into one place, and shows progress against a daily target.',
           'A recipe calculator analyses ingredients and works out the nutrition values for a serving and for the whole recipe, and a personal calorie target is derived from the user details and activity level (BMR/TDEE).',
@@ -339,7 +339,7 @@ const base: Record<Lang, Content> = {
         {
           label: 'Education',
           value:
-            'B.Sc. in Computer Science, Ashkelon Academic College',
+            'B.Sc. in Computer Science, Ashkelon Academic College\nLinux Admin | RT College\nML-AI Developer | RT College',
         },
         { label: 'Working with people', value: 'Acting manager, court security unit' },
         { label: 'Client work', value: 'Provides services in development, websites and automations to clients' },
