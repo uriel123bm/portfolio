@@ -114,7 +114,7 @@ const base: Record<Lang, Content> = {
       email: 'אימייל',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko - full-stack developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
@@ -259,7 +259,7 @@ const base: Record<Lang, Content> = {
       email: 'Email',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko - full-stack developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
