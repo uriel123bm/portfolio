@@ -1808,3 +1808,35 @@ html[data-motion='off'][data-intro='done'] .hero__side {
   line-height: 1.18;
   letter-spacing: -0.01em;
 }
+
+/* ---------- preview variant C: charcoal + soft blue/violet mesh + terminal grid ---------- */
+:root {
+  --bg: #0a0a0c;
+  --card: #111116;
+  --line: rgba(235, 235, 245, 0.13);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 12% 6%, rgba(64, 92, 220, 0.26), transparent 62%),
+    radial-gradient(48% 42% at 88% 14%, rgba(140, 84, 226, 0.22), transparent 62%),
+    radial-gradient(60% 50% at 45% 96%, rgba(34, 128, 190, 0.18), transparent 65%),
+    #0a0a0c;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(200, 255, 77, 0.055) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, rgba(200, 255, 77, 0.045) 0 1px, transparent 1px 36px);
+  -webkit-mask-image: radial-gradient(80% 65% at 50% 8%, #000 0%, rgba(0,0,0,0.4) 55%, transparent 82%);
+  mask-image: radial-gradient(80% 65% at 50% 8%, #000 0%, rgba(0,0,0,0.4) 55%, transparent 82%);
+}
+.footer { background: #08080a; }
