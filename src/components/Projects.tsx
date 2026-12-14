@@ -147,6 +147,11 @@ export function Projects() {
                 className={`card__media${isFilled(project.image) ? ' card__media--img' : ' card__media--plain'}${
                   project.fit ? ' card__media--fit' : ''
                 }`}
+                style={
+                  project.fit && isFilled(project.image)
+                    ? ({ '--shot': `url("${project.image}")` } as React.CSSProperties)
+                    : undefined
+                }
               >
                 <span className="card__chrome" aria-hidden="true">
                   <i />

@@ -165,10 +165,11 @@ const base: Record<Lang, Content> = {
         liveLabel: 'לפתיחת האפליקציה',
         repo: 'https://github.com/uriel123bm/Calorie_Calculato',
         repoLabel: 'קוד ב-GitHub',
-        // צילום אמיתי מהאפליקציה. כשתמונת המוצר המעוצבת תהיה זמינה: image/image800
-        // אל calorie-product.webp, ומוסיפים fit: true כדי להציג אותה בשלמותה.
+        // תמונת המוצר המעוצבת שסופקה (1672x941). fit: true מציג אותה בשלמותה
+        // בלי חיתוך, על רקע בגוון שלה.
         image: '/img/projects/calorie.webp',
         image800: '/img/projects/calorie-800.webp',
+        fit: true,
       },
       {
         id: 'together',
@@ -310,10 +311,11 @@ const base: Record<Lang, Content> = {
         liveLabel: 'Open the app',
         repo: 'https://github.com/uriel123bm/Calorie_Calculato',
         repoLabel: 'Code on GitHub',
-        // Real capture of the app. When the designed product shot is available: point
-        // image/image800 at calorie-product.webp and add fit: true to show it uncropped.
+        // The designed product shot he supplied (1672x941). fit: true shows it
+        // uncropped on a background in its own tone.
         image: '/img/projects/calorie.webp',
         image800: '/img/projects/calorie-800.webp',
+        fit: true,
       },
       {
         id: 'together',

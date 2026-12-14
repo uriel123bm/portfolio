@@ -1175,11 +1175,28 @@ svg {
    + צילום מסך אמיתי מתחתיה כהוכחה
    ========================================================= */
 .card__media--fit {
-  background: #f7ece2;
+  background: #0b0d0f;
+  overflow: hidden;
+}
+/* תמונת מוצר שאין לה חיתוך מקביל: התמונה עצמה מוצגת בשלמותה,
+   ומאחוריה אותה תמונה מטושטשת כדי למלא את מלוא שטח המדיה */
+.card__media--fit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--shot);
+  background-size: 100% auto;
+  background-position: center;
+  filter: blur(22px) saturate(1.05) brightness(0.94);
+  transform: scale(1.45);
+  pointer-events: none;
 }
 .card__media--fit .card__shot {
   object-fit: contain;
   object-position: center;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
 }
 .card__media--fit::after,
 .work--h .card__media--fit::after {
