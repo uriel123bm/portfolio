@@ -52,8 +52,8 @@ export function Hero() {
 
         <ul className="hero__proof" data-hero-fade>
           {t.hero.proof.map((item) => (
-            <li key={item.label}>
-              <span className="hero__proof-label">{item.label}</span>
+            <li key={item.value}>
+              {item.label && <span className="hero__proof-label">{item.label}</span>}
               <span className="hero__proof-value">{item.value}</span>
             </li>
           ))}

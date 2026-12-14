@@ -64,7 +64,6 @@ export type Content = {
     title: string;
     live: string;
     repo: string;
-    clientLabel: string;
     codeLabel: string;
     shotAlt: string;
   };
@@ -114,7 +113,7 @@ const base: Record<Lang, Content> = {
       linksLabel: 'אפשר גם כאן',
       email: 'אימייל',
       proof: [
-        { label: 'פרויקט דגל', value: 'MADORO — אתר תדמית באוויר' },
+        { label: '', value: 'MADORO — אתר תדמית באוויר' },
         { label: 'פרויקטים באוויר', value: 'שלושה שאפשר לפתוח עכשיו' },
         { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
       ],
@@ -131,7 +130,6 @@ const base: Record<Lang, Content> = {
       title: 'פרויקטים',
       live: 'לראות בפעולה',
       repo: 'קוד ב-GitHub',
-      clientLabel: 'פרויקט דגל',
       codeLabel: 'מה נבנה',
       shotAlt: 'צילום מסך של הפרויקט',
     },
@@ -259,7 +257,7 @@ const base: Record<Lang, Content> = {
       linksLabel: 'Also here',
       email: 'Email',
       proof: [
-        { label: 'Featured project', value: 'MADORO — a business site in production' },
+        { label: '', value: 'MADORO — a business site in production' },
         { label: 'Live projects', value: 'Three you can open right now' },
         { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
       ],
@@ -276,7 +274,6 @@ const base: Record<Lang, Content> = {
       title: 'Projects',
       live: 'See it in action',
       repo: 'Code on GitHub',
-      clientLabel: 'Featured project',
       codeLabel: 'What was built',
       shotAlt: 'project screenshot',
     },
