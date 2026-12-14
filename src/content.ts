@@ -84,7 +84,7 @@ export type Content = {
 const base: Record<Lang, Content> = {
   he: {
     meta: {
-      title: 'אוריאל בן מרקו | מפתח Full-Stack',
+      title: 'אוריאל בן מרקו — Full-Stack | AI Developer',
       description:
         'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה',
       name: 'אוריאל בן מרקו',
@@ -104,7 +104,7 @@ const base: Record<Lang, Content> = {
     },
     hero: {
       eyebrow: '',
-      lines: ['אוריאל בן מרקו', 'מפתח Full-Stack'],
+      lines: ['אוריאל בן מרקו', 'Full-Stack | AI Developer'],
       lead: 'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה, מבניית ממשקי משתמש ב־React וב־TypeScript, דרך פיתוח שירותי API ב־Python ועבודה עם מסדי נתונים, ועד לפריסה בסביבת ייצור',
       cta: 'שליחת הודעה בוואטסאפ',
       secondary: 'לפרויקטים',
@@ -219,7 +219,7 @@ const base: Record<Lang, Content> = {
       note: '',
     },
     footer: {
-      tagline: 'אוריאל בן מרקו | מפתח Full-Stack',
+      tagline: 'אוריאל בן מרקו — Full-Stack | AI Developer',
       links: 'קישורים',
       a11yTitle: 'הצהרת נגישות',
       a11y:
@@ -231,7 +231,7 @@ const base: Record<Lang, Content> = {
   },
   en: {
     meta: {
-      title: 'Uriel Ben Marko | Full-Stack Developer',
+      title: 'Uriel Ben Marko — Full-Stack | AI Developer',
       description:
         'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end',
       name: 'Uriel Ben Marko',
@@ -251,7 +251,7 @@ const base: Record<Lang, Content> = {
     },
     hero: {
       eyebrow: '',
-      lines: ['Uriel Ben Marko', 'Full-Stack Developer'],
+      lines: ['Uriel Ben Marko', 'Full-Stack | AI Developer'],
       lead: 'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end: from React and TypeScript user interfaces, through Python API services and databases, to deployment in production.',
       cta: 'Message me on WhatsApp',
       secondary: 'See projects',
@@ -366,7 +366,7 @@ const base: Record<Lang, Content> = {
       note: '',
     },
     footer: {
-      tagline: 'Uriel Ben Marko | Full-Stack Developer',
+      tagline: 'Uriel Ben Marko — Full-Stack | AI Developer',
       links: 'Links',
       a11yTitle: 'Accessibility statement',
       a11y:
