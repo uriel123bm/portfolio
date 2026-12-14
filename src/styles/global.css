@@ -1319,6 +1319,18 @@ svg {
 .term__out.is-shown {
   opacity: 1;
 }
+/* השורה הארוכה של whoami נשברת במסכים צרים, ולכן שם מוצג ניסוח קצר */
+.term__outShort {
+  display: none;
+}
+@media (max-width: 560px) {
+  .term__outFull {
+    display: none;
+  }
+  .term__outShort {
+    display: inline;
+  }
+}
 @keyframes term-blink {
   0%,
   49% {

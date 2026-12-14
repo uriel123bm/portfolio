@@ -55,7 +55,7 @@ export type Content = {
     linksLabel: string;
     email: string;
     proof: { label: string; value: string }[];
-    terminal: { cmd: string; out: string }[];
+    terminal: { cmd: string; out: string; outShort?: string }[];
   };
   intro: { skip: string };
   marquee: string[];
@@ -114,7 +114,7 @@ const base: Record<Lang, Content> = {
       email: 'אימייל',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer', outShort: 'Uriel Ben Marko - Full-Stack | AI' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
@@ -192,7 +192,7 @@ const base: Record<Lang, Content> = {
       paragraphs: [
         'בוגר תואר ראשון במדעי המחשב.',
         'במהלך הפרויקטים עסקתי בפיתוח מקצה לקצה, אפיון המוצר, בניית ממשקי משתמש ושירותי API, דרך תכנון מסדי נתונים, ועד לפריסת האפליקציות בסביבת ייצור.',
-        'במסגרת ניצנים הדרכתי סטודנטים ב-Python, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים.',
+        'במסגרת תוכנית ניצנים הדרכתי סטודנטים ב-Python, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים.',
         'הניסיון בפיתוח חיזק את היכולת שלי להבין את הצורך שמאחורי כל פיצ\'ר, לתעדף את מה שחשוב למשתמשים ולהוביל פתרון משלב האפיון ועד לשימוש בפועל.',
         'הניסיון בהדרכה ובניהול חיזק את יכולתי להסביר נושאים טכניים בבהירות ולעבוד עם אנשים בעלי רקע מגוון.',
       ],
@@ -259,7 +259,7 @@ const base: Record<Lang, Content> = {
       email: 'Email',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer', outShort: 'Uriel Ben Marko - Full-Stack | AI' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
@@ -337,7 +337,7 @@ const base: Record<Lang, Content> = {
       paragraphs: [
         'I hold a B.Sc. in Computer Science.',
         'Across my projects I worked end to end: product definition, building user interfaces and API services, database design, through to deploying the applications in a production environment.',
-        'In the Nitzanim program I taught students Python, and in the court security unit I managed a team of 15 employees.',
+        'As part of the Nitzanim program I taught students Python, and in the court security unit I managed a team of 15 employees.',
         'The development work sharpened my ability to understand the need behind each feature, to prioritise what matters to users, and to lead a solution from definition through to actual use.',
         'The teaching and management experience sharpened my ability to explain technical subjects clearly and to work with people from a wide range of backgrounds.',
       ],

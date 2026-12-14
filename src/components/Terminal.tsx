@@ -84,7 +84,8 @@ export function Terminal() {
                 {active && <span className="term__caret" />}
               </span>
               <span className={`term__out${showOut ? ' is-shown' : ''}`} dir="auto">
-                {item.out}
+                <span className="term__outFull">{item.out}</span>
+                {item.outShort ? <span className="term__outShort">{item.outShort}</span> : null}
               </span>
             </div>
           );
