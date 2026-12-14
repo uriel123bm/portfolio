@@ -149,7 +149,7 @@ const base: Record<Lang, Content> = {
         ],
         stack: ['React', 'TypeScript', 'Vite', 'GSAP', 'Lenis', 'Puppeteer', 'Google Sheets', 'Google Drive', 'Vercel'],
         live: 'https://madoro-landing.vercel.app/',
-        liveLabel: 'לאתר מדורו',
+        liveLabel: 'לאתר - MADORO',
         image: '/img/projects/madoro.webp',
         image800: '/img/projects/madoro-800.webp',
       },
