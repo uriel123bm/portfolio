@@ -112,7 +112,7 @@ const base: Record<Lang, Content> = {
       status: 'פתוח להזדמנויות בפיתוח תוכנה',
       linksLabel: 'אפשר גם כאן',
       email: 'אימייל',
-      proof: [{ label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' }],
+      proof: [],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
@@ -254,7 +254,7 @@ const base: Record<Lang, Content> = {
       status: 'Open to software development opportunities',
       linksLabel: 'Also here',
       email: 'Email',
-      proof: [{ label: 'Teaching', value: 'Python instructor, Nitzanim program' }],
+      proof: [],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },

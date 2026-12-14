@@ -63,14 +63,16 @@ export function Hero() {
           <div className="hero__side">
         <Terminal />
 
-        <ul className="hero__proof" data-hero-fade>
-          {t.hero.proof.map((item) => (
-            <li key={item.value}>
-              {item.label && <span className="hero__proof-label">{item.label}</span>}
-              <span className="hero__proof-value">{item.value}</span>
-            </li>
-          ))}
-        </ul>
+        {t.hero.proof.length > 0 && (
+          <ul className="hero__proof" data-hero-fade>
+            {t.hero.proof.map((item) => (
+              <li key={item.value}>
+                {item.label && <span className="hero__proof-label">{item.label}</span>}
+                <span className="hero__proof-value">{item.value}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
           </div>
         </div>
