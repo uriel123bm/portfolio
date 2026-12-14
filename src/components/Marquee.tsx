@@ -59,6 +59,10 @@ export function Marquee() {
     };
 
     let drift = 0; // px per second, מחושב אחרי המדידה
+    let boost = 1; // האצה זמנית כשגוללים מהר, כמו קודם
+    let boostTimer = 0;
+    let lastScrollY = window.scrollY;
+    let lastScrollT = performance.now();
 
     const tick = (now: number) => {
       const dt = prevT ? Math.min(now - prevT, 64) : 16;
@@ -69,7 +73,7 @@ export function Marquee() {
           velocity *= Math.pow(0.94, dt / 16); // חיכוך
         } else {
           velocity = 0;
-          offset += (drift * dt) / 1000;
+          offset += (drift * boost * dt) / 1000;
         }
         offset = normalize(offset);
         paint();
@@ -132,6 +136,20 @@ export function Marquee() {
       }
     };
 
+    const onScroll = () => {
+      const now = performance.now();
+      const dy = window.scrollY - lastScrollY;
+      const dt = Math.max(now - lastScrollT, 1);
+      lastScrollY = window.scrollY;
+      lastScrollT = now;
+      boost = Math.min(5, 1 + (Math.abs(dy) / dt) * 0.6);
+      window.clearTimeout(boostTimer);
+      boostTimer = window.setTimeout(() => {
+        boost = 1;
+      }, 220);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     init();
     const mo = new ResizeObserver(() => onResize());
     mo.observe(wrap);
@@ -144,6 +162,8 @@ export function Marquee() {
       started = false;
       window.cancelAnimationFrame(raf);
       mo.disconnect();
+      window.clearTimeout(boostTimer);
+      window.removeEventListener('scroll', onScroll);
       wrap.removeEventListener('pointerdown', onDown);
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerup', onUp);
