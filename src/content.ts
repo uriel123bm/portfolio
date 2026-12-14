@@ -86,7 +86,7 @@ const base: Record<Lang, Content> = {
     meta: {
       title: 'אוריאל בן מרקו | מפתח Full-Stack',
       description:
-        'אוריאל בן מרקו, מפתח Full-Stack. בוגר תואר ראשון במדעי המחשב. פיתוח אתרים ואפליקציות ווב מקצה לקצה: React ו-TypeScript בצד הלקוח, Python, מסדי נתונים ופריסה.',
+        'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה',
       name: 'אוריאל בן מרקו',
     },
     nav: {
@@ -233,7 +233,7 @@ const base: Record<Lang, Content> = {
     meta: {
       title: 'Uriel Ben Marko | Full-Stack Developer',
       description:
-        'Uriel Ben Marko, full-stack developer. B.Sc. in Computer Science. Websites and web apps end to end: React and TypeScript on the client, Python services, databases and deployment.',
+        'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end',
       name: 'Uriel Ben Marko',
     },
     nav: {
