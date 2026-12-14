@@ -197,7 +197,11 @@ const base: Record<Lang, Content> = {
         'הדרכתי תלמידים ב-Python במסגרת תוכנית ניצנים, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים. ההדרכה וניהול הצוות חיזקו את היכולת שלי להסביר נושאים טכניים בצורה ברורה ולעבוד עם אנשים בעלי רקע שונה.',
       ],
       facts: [
-        { label: 'השכלה', value: 'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון' },
+        {
+          label: 'השכלה',
+          value:
+            'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון\nלימודי Linux Admin | מכללת RT\nלימודי ML-AI Developer | מכללת RT',
+        },
         { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
         { label: 'עבודה עם אנשים', value: 'ממלא מקום מנהל - משמר בתי המשפט' },
         { label: 'שירות ללקוחות', value: 'נותן שירות בתחום הפיתוח והאתרים ללקוחות' },
@@ -338,7 +342,11 @@ const base: Record<Lang, Content> = {
         'I taught Python to students in the Nitzanim program, and in the court security unit I managed a team of 15. Teaching and managing a team sharpened my ability to explain technical work clearly and to work with people from different backgrounds.',
       ],
       facts: [
-        { label: 'Education', value: 'B.Sc. in Computer Science, Ashkelon Academic College' },
+        {
+          label: 'Education',
+          value:
+            'B.Sc. in Computer Science, Ashkelon Academic College\nLinux Admin studies | RT College\nML-AI Developer studies | RT College',
+        },
         { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
         { label: 'Working with people', value: 'Acting manager, court security unit' },
         { label: 'Client work', value: 'Provides development and website services to clients' },

@@ -732,6 +732,9 @@ svg {
 .facts dd {
   font-size: 0.96rem;
   font-weight: 600;
+  /* ערכים עם כמה שורות (למשל השכלה) נשברים בשורה חדשה ומתעטפים באופן טבעי */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 10. צור קשר ---------- */
