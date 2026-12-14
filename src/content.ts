@@ -197,7 +197,7 @@ const base: Record<Lang, Content> = {
         {
           label: 'השכלה',
           value:
-            'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון\nLinux Admin | מכללת RT\nML-AI Developer | מכללת RT',
+            'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון\nLinux Admin | RT-College\nML-AI Developer | RT-College',
         },
         { label: 'עבודה עם אנשים', value: 'ממלא מקום מנהל - משמר בתי המשפט' },
         { label: 'שירות ללקוחות', value: 'נותן שירות בתחום הפיתוח אתרים ואוטומציות ללקוחות' },
@@ -339,7 +339,7 @@ const base: Record<Lang, Content> = {
         {
           label: 'Education',
           value:
-            'B.Sc. in Computer Science, Ashkelon Academic College\nLinux Admin | RT College\nML-AI Developer | RT College',
+            'B.Sc. in Computer Science, Ashkelon Academic College\nLinux Admin | RT-College\nML-AI Developer | RT-College',
         },
         { label: 'Working with people', value: 'Acting manager, court security unit' },
         { label: 'Client work', value: 'Provides services in development, websites and automations to clients' },
