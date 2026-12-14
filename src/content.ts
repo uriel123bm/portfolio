@@ -105,7 +105,7 @@ const base: Record<Lang, Content> = {
     hero: {
       eyebrow: '',
       lines: ['אוריאל בן מרקו', 'Full-Stack | AI Developer'],
-      lead: 'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה, מבניית ממשקי משתמש ב־React וב־TypeScript, דרך פיתוח שירותי API ב־Python ועבודה עם מסדי נתונים, ועד לפריסה בסביבת ייצור',
+      lead: 'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack ו־AI. עוסק בפיתוח אתרים ואפליקציות מקצה לקצה, משלב האפיון ועד לפריסה בסביבת ייצור. בעבודה על פרויקטים משלב חשיבה עסקית וטכנית, ומטמיע יכולות AI ואוטומציה בהתאם לצורכי המוצר והמשתמשים.',
       cta: 'שליחת הודעה בוואטסאפ',
       secondary: 'לפרויקטים',
       cv: 'קורות חיים',
@@ -250,7 +250,7 @@ const base: Record<Lang, Content> = {
     hero: {
       eyebrow: '',
       lines: ['Uriel Ben Marko', 'Full-Stack | AI Developer'],
-      lead: 'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end: from React and TypeScript user interfaces, through Python API services and databases, to deployment in production.',
+      lead: 'A B.Sc. graduate in Computer Science and a Full Stack and AI developer. Works on sites and applications end to end, from product definition through to deployment in production. On projects, combines business and technical thinking and brings in AI and automation capabilities to fit the product and its users.',
       cta: 'Message me on WhatsApp',
       secondary: 'See projects',
       cv: 'CV',
