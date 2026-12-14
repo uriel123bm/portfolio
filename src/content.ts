@@ -199,8 +199,8 @@ const base: Record<Lang, Content> = {
       facts: [
         { label: 'השכלה', value: 'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון' },
         { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
-        { label: 'עבודה עם אנשים', value: 'ממלא מקום קצין מתקן, משמר בתי המשפט — צוות של 15' },
-        { label: 'פרויקט דגל', value: 'MADORO — אתר תדמית באוויר' },
+        { label: 'עבודה עם אנשים', value: 'ממלא מקום מנהל - משמר בתי המשפט' },
+        { label: 'שירות ללקוחות', value: 'נותן שירות בתחום הפיתוח והאתרים ללקוחות' },
         { label: 'טכנולוגיות', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
       ],
     },
@@ -340,8 +340,8 @@ const base: Record<Lang, Content> = {
       facts: [
         { label: 'Education', value: 'B.Sc. in Computer Science, Ashkelon Academic College' },
         { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
-        { label: 'Working with people', value: 'Acting facility officer, court security unit — a team of 15' },
-        { label: 'Featured project', value: 'MADORO — a business site in production' },
+        { label: 'Working with people', value: 'Acting manager, court security unit' },
+        { label: 'Client work', value: 'Provides development and website services to clients' },
         { label: 'Technologies', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
       ],
     },
