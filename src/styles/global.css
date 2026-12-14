@@ -384,11 +384,20 @@ svg {
   border-block: 1px solid var(--line);
   padding-block: 0.85rem;
   background: rgba(255, 255, 255, 0.015);
+  /* גרירה אופקית של הפס לא מפריעה לגלילה אנכית של העמוד */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.marquee.is-dragging {
+  cursor: grabbing;
 }
 .marquee__track {
   display: flex;
   width: max-content;
   will-change: transform;
+  backface-visibility: hidden;
 }
 .marquee__item {
   display: inline-flex;
