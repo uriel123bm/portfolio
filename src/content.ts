@@ -139,7 +139,7 @@ const base: Record<Lang, Content> = {
         bullets: [
           'התאר תוכנן בחשיבה עסקית - להפוך התעניינות לפנייה רלוונטית',
           'דפי השירות מסבירים מה MADORO מציעה, והמבקרים יכולים לפנות ישירות ב-WhatsApp במסלול המתאים.',
-          'בעל העסק יכול לעדכן או לשנות את האתר בעצמו, ללא צורך בשינוי הקוד.',
+          'בעל העסק מעדכן את האתר ללא שינוי הקוד.',
           'האתר כולל אימות ב-Google Search Console.',
           'React ו-TypeScript עם Vite',
         ],
@@ -284,7 +284,7 @@ const base: Record<Lang, Content> = {
         bullets: [
           'The site was designed with business thinking - turning interest into a relevant enquiry.',
           'The service pages explain what MADORO offers, and visitors can contact MADORO directly on WhatsApp through the path that fits.',
-          'The business owner can update or change the site himself, with no code change.',
+          'The business owner updates the site with no code change.',
           'The site includes verification in Google Search Console.',
           'React and TypeScript with Vite',
         ],
