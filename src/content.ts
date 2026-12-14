@@ -188,8 +188,8 @@ const base: Record<Lang, Content> = {
       title: 'אודות',
       paragraphs: [
         'בוגר תואר ראשון במדעי המחשב.',
-        'בפיתוח הפרויקטים שלי עסקתי בפיתוח מקצה לקצה, איפיון המוצר, בניית ממשקי משתמש ושירותי API, דרך תכנון מסדי נתונים, ועד לפריסת האפליקציות בסביבת ייצור.',
-        'במסגרת ניצנים הדרכתי תלמידים סטודנטים ב־Python, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים.',
+        'במהלך הפרויקטים עסקתי בפיתוח מקצה לקצה, איפיון המוצר, בניית ממשקי משתמש ושירותי API, דרך תכנון מסדי נתונים, ועד לפריסת האפליקציות בסביבת ייצור.',
+        'במסגרת ניצנים הדרכתי סטודנטים ב־Python, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים.',
         'הניסיון בפיתוח חיזק את היכולת שלי להבין את הצורך שמאחורי כל פיצ\'ר, לתעדף את מה שחשוב למשתמשים ולהוביל פתרון משלב האפיון ועד לשימוש בפועל.',
         'הניסיון בהדרכה ובניהול חיזק את יכולתי להסביר נושאים טכניים בבהירות ולעבוד עם אנשים בעלי רקע מגוון.',
       ],
@@ -330,7 +330,7 @@ const base: Record<Lang, Content> = {
       title: 'About',
       paragraphs: [
         'I hold a B.Sc. in Computer Science.',
-        'In my project work I covered development end to end: product definition, building user interfaces and API services, database design, through to deploying the applications in a production environment.',
+        'Across my projects I worked end to end: product definition, building user interfaces and API services, database design, through to deploying the applications in a production environment.',
         'In the Nitzanim program I taught students Python, and in the court security unit I managed a team of 15 employees.',
         'The development work sharpened my ability to understand the need behind each feature, to prioritise what matters to users, and to lead a solution from definition through to actual use.',
         'The teaching and management experience sharpened my ability to explain technical subjects clearly and to work with people from a wide range of backgrounds.',
