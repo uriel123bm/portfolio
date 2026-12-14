@@ -1,5 +1,3 @@
-import generated from './generated/content.json';
-
 export type Lang = 'he' | 'en';
 
 /** קישורים אמיתיים בלבד. מה שריק = עוד לא סופק, והאתר פשוט לא יציג אותו. */
@@ -369,72 +367,11 @@ const base: Record<Lang, Content> = {
   },
 };
 
-/* ---- שכבת תוכן מגיליון Google -------------------------------------------
- * כל ערך שהתקבל מהגיליון מחליף את ברירת המחדל שמעל.
- * תא ריק בגיליון = נשאר הטקסט המקורי, כדי שהאתר לא יציג שורה ריקה.
- * אם שליפת הגיליון נכשלה בזמן הבנייה, כל הערכים נשארים כמו שהם.
- */
-type GenField = { he?: string; en?: string };
-type Gen = { source?: string; fetchedAt?: string; fields?: Record<string, GenField> };
 
-const gen = (generated as Gen) ?? {};
-const genFields = gen.fields ?? {};
-
-const fromSheet = (key: string, lang: Lang): string => (genFields[key]?.[lang] ?? '').trim();
-
-const pick = (key: string, lang: Lang, fallback: string): string => fromSheet(key, lang) || fallback;
-
-const pickShared = (key: string, fallback: string): string => {
-  const field = genFields[key];
-  return ((field?.he ?? '').trim() || (field?.en ?? '').trim()) || fallback;
-};
-
-LINKS.linkedin = pickShared('links.linkedin', LINKS.linkedin);
-LINKS.cv = pickShared('links.cv', LINKS.cv);
-
-const withOverrides = (lang: Lang): Content => {
-  const c: Content = structuredClone(base[lang]);
-  c.hero.eyebrow = pick('hero.eyebrow', lang, c.hero.eyebrow);
-  c.hero.lines = [
-    pick('hero.line1', lang, c.hero.lines[0]),
-    pick('hero.line2', lang, c.hero.lines[1] ?? ''),
-  ];
-  c.hero.lead = pick('hero.lead', lang, c.hero.lead);
-  c.hero.cta = pick('hero.cta', lang, c.hero.cta);
-  c.hero.status = pick('hero.status', lang, c.hero.status);
-  c.meta.title = pick('meta.title', lang, c.meta.title);
-  c.meta.description = pick('meta.description', lang, c.meta.description);
-  c.about.title = pick('about.title', lang, c.about.title);
-  c.about.paragraphs = [
-    pick('about.paragraph1', lang, c.about.paragraphs[0] ?? ''),
-    pick('about.paragraph2', lang, c.about.paragraphs[1] ?? ''),
-  ].filter((p) => p.trim().length > 0);
-  c.contact.title = pick('contact.title', lang, c.contact.title);
-  c.contact.lead = pick('contact.lead', lang, c.contact.lead);
-  c.contact.waText = pick('contact.waText', lang, c.contact.waText);
-  c.projects = c.projects.map((project, index) => {
-    const n = index + 1;
-    const stack = pickShared(`project${n}.stack`, project.stack.join(', '));
-    return {
-      ...project,
-      name: pick(`project${n}.name`, lang, project.name),
-      kind: pick(`project${n}.kind`, lang, project.kind),
-      desc: pick(`project${n}.desc`, lang, project.desc),
-      stack: stack.split(',').map((tool) => tool.trim()).filter(Boolean),
-      live: pickShared(`project${n}.live`, project.live ?? '') || undefined,
-      repo: pickShared(`project${n}.repo`, project.repo ?? '') || undefined,
-      image: pickShared(`project${n}.image`, project.image ?? '') || undefined,
-    };
-  });
-  return c;
-};
-
+/** הטקסטים של האתר חיים בקוד בלבד (שכבת הגיליון הוסרה). */
 export const content: Record<Lang, Content> = {
-  he: withOverrides('he'),
-  en: withOverrides('en'),
+  he: base.he,
+  en: base.en,
 };
-
-/** מאיפה הגיעו הטקסטים בבנייה הזאת: sheet או fallback. */
-export const contentSource = { source: gen.source ?? 'none', fetchedAt: gen.fetchedAt ?? '' };
 
 export const isFilled = (value?: string) => Boolean(value && value.trim().length > 0);
