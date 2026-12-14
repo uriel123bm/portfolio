@@ -135,7 +135,7 @@ const base: Record<Lang, Content> = {
         name: 'MADORO - אתר תדמית',
         kind: 'דף נחיתה ללקוח בתחום החשמל',
         featured: true,
-        desc: 'אתר עבור MADORO, חברה להתקנת עמדות טעינה לרכב חשמלי. הפרויקט כלל אפיון עסקי, עיצוב, כתיבת תוכן, פיתוח, פריסה והקמת תשתית לקידום אורגני.',
+        desc: 'אתר עבור MADORO, חברה להתקנת עמדות טעינה לרכב חשמלי. הפרויקט כלל אפיון עסקי, עיצוב, פיתוח, פריסה והקמת תשתית לקידום אורגני.',
         bullets: [
           'האתר תוכנן סביב מטרה עסקית ברורה: להפוך התעניינות בשירות לפנייה רלוונטית.',
           'דפי השירות מסבירים מה MADORO מציעה, והמבקרים יכולים לפנות ישירות ב-WhatsApp במסלול המתאים להם, התקנה ביתית או פרויקט עסקי.',
@@ -279,7 +279,7 @@ const base: Record<Lang, Content> = {
         name: 'MADORO - business website',
         kind: 'Client landing page - electrical sector',
         featured: true,
-        desc: 'A site for MADORO, a company that installs EV charging stations. The project covered business definition, design, copywriting, development, deployment, and setting up the groundwork for organic promotion.',
+        desc: 'A site for MADORO, a company that installs EV charging stations. The project covered business definition, design, development, deployment, and setting up the groundwork for organic promotion.',
         bullets: [
           'The site was designed around a clear business goal: turning interest in the service into a relevant enquiry.',
           'The service pages explain what MADORO offers, and visitors can contact MADORO directly on WhatsApp through the path that fits them, a home installation or a business project.',
