@@ -172,12 +172,12 @@ const base: Record<Lang, Content> = {
       },
       {
         id: 'together',
-        name: 'Together - יומן משותף לזוגות',
+        name: 'Together - יומן משותף',
         kind: 'אפליקציית ווב',
-        desc: 'יומן משותף לזוגות, שמרכז במקום אחד משמרות, שיעורים ותוכניות משותפות.',
+        desc: 'יומן משותף לזוגות או שותפים שמרכז הכל במקום אחד',
         bullets: [
-          'היומן מנהל אירועים אישיים ומשותפים, אירועים חוזרים ותזכורות, ומתריע על שינויים כדי ששני הצדדים יישארו מסונכרנים.',
-          'הצד הלקוח נבנה ב-React וב-TypeScript, השרת ב-FastAPI עם PostgreSQL, ההתראות נשלחות ב-Web Push והאפליקציה רצה ב-Docker.',
+          'ניהול יומן אישי ומשותף, אירועים חוזרים ותזכורות, סנכרון בין בעלי היומן.',
+          'הצד הלקוח ב-React ו-TypeScript, השרת ב-FastAPI עם PostgreSQL, ארוז ב-Docker.',
         ],
         stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'Web Push'],
         live: 'https://togetherapp.ddnsfree.com',
@@ -317,12 +317,12 @@ const base: Record<Lang, Content> = {
       },
       {
         id: 'together',
-        name: 'Together - a shared calendar for couples',
+        name: 'Together - a shared calendar',
         kind: 'Web app',
-        desc: 'A shared calendar for couples, bringing shifts, classes and shared plans together in one place.',
+        desc: 'A shared calendar for couples or partners that brings everything together in one place.',
         bullets: [
-          'The calendar manages personal and shared events, recurring events and reminders, and alerts both sides when something changes so they stay in sync.',
-          'The client is built in React and TypeScript, the server in FastAPI with PostgreSQL, notifications are delivered with Web Push, and the app runs in Docker.',
+          'Managing a personal and shared calendar, recurring events and reminders, and sync between the calendar owners.',
+          'The client in React and TypeScript, the server in FastAPI with PostgreSQL, packaged in Docker.',
         ],
         stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'Web Push'],
         live: 'https://togetherapp.ddnsfree.com',
