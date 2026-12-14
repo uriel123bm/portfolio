@@ -137,8 +137,8 @@ const base: Record<Lang, Content> = {
         featured: true,
         desc: 'אתר עבור MADORO, חברה להתקנת עמדות טעינה לרכב חשמלי. הפרויקט כלל אפיון עסקי, עיצוב, פיתוח, פריסה והקמת תשתית לקידום אורגני.',
         bullets: [
-          'האתר תוכנן סביב מטרה עסקית ברורה: להפוך התעניינות בשירות לפנייה רלוונטית.',
-          'דפי השירות מסבירים מה MADORO מציעה, והמבקרים יכולים לפנות ישירות ב-WhatsApp במסלול המתאים להם, התקנה ביתית או פרויקט עסקי.',
+          'התאר תוכנן בחשיבה עסקית - להפוך התעניינות לפנייה רלוונטית',
+          'דפי השירות מסבירים מה MADORO מציעה, והמבקרים יכולים לפנות ישירות ב-WhatsApp במסלול המתאים.',
           'בעל העסק יכול לעדכן או לשנות את האתר בעצמו, ללא צורך בשינוי הקוד.',
           'האתר כולל אימות ב-Google Search Console.',
           'React ו-TypeScript עם Vite',
@@ -282,8 +282,8 @@ const base: Record<Lang, Content> = {
         featured: true,
         desc: 'A site for MADORO, a company that installs EV charging stations. The project covered business definition, design, development, deployment, and setting up the groundwork for organic promotion.',
         bullets: [
-          'The site was designed around a clear business goal: turning interest in the service into a relevant enquiry.',
-          'The service pages explain what MADORO offers, and visitors can contact MADORO directly on WhatsApp through the path that fits them, a home installation or a business project.',
+          'The site was designed with business thinking - turning interest into a relevant enquiry.',
+          'The service pages explain what MADORO offers, and visitors can contact MADORO directly on WhatsApp through the path that fits.',
           'The business owner can update or change the site himself, with no code change.',
           'The site includes verification in Google Search Console.',
           'React and TypeScript with Vite',
