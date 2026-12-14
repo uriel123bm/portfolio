@@ -7,6 +7,18 @@ import { useLang, useMotion } from '../i18n';
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// שומר על מילה עם מקף (למשל כ-PWA) כיחידה אחת, כדי שלא תישבר בסוף שורה
+const keepHyphenated = (text: string) =>
+  text.split(/(\S+-\S+)/g).map((part, i) =>
+    part.includes('-') ? (
+      <span key={i} className="nw">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 /**
  * אזור העבודות.
  * במסך רחב עם אנימציות דלוקות: הסקשן "ננעל" (pin) והכרטיסים נעים הצידה
@@ -187,7 +199,7 @@ export function Projects() {
               <div className="card__body">
                 {project.kind && <span className="card__eyebrow">{project.kind}</span>}
                 <h3 className="card__title">{project.name}</h3>
-                <p className="card__desc">{project.desc}</p>
+                <p className="card__desc">{keepHyphenated(project.desc)}</p>
 
                 {project.bullets && project.bullets.length > 0 && (
                   <div className="card__built">

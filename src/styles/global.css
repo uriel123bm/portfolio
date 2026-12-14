@@ -649,6 +649,10 @@ svg {
   line-height: 1.65;
   color: var(--muted);
 }
+/* מילה עם מקף נשארת בשורה אחת (למשל כ-PWA) */
+.nw {
+  white-space: nowrap;
+}
 .tags {
   display: flex;
   flex-wrap: wrap;
