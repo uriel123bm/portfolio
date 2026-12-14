@@ -1038,7 +1038,7 @@ svg {
 
 /* במצב אופקי הכרטיס גבוה יותר כדי שרשימת השורות תיכנס */
 .work--h .card {
-  height: min(56vh, 500px);
+  height: min(82vh, 600px);
   grid-template-columns: 1.08fr 0.92fr;
 }
 .work--h .card__desc {
