@@ -40,6 +40,19 @@ export function Hero() {
           )}
         </div>
 
+        <div className="hero__links" data-hero-fade>
+          <span className="hero__links-label">{t.hero.linksLabel}</span>
+          <a href={`mailto:${LINKS.email}`}>{t.hero.email}</a>
+          {isFilled(LINKS.linkedin) && (
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          )}
+          <a href={LINKS.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </div>
+
         <p className="hero__status" data-hero-fade>
           <span className="pulse pulse--accent" aria-hidden="true" />
           {t.hero.status}
@@ -59,18 +72,6 @@ export function Hero() {
           ))}
         </ul>
 
-        <div className="hero__links" data-hero-fade>
-          <span className="hero__links-label">{t.hero.linksLabel}</span>
-          <a href={`mailto:${LINKS.email}`}>{t.hero.email}</a>
-          {isFilled(LINKS.linkedin) && (
-            <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          )}
-          <a href={LINKS.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </div>
           </div>
         </div>
       </div>

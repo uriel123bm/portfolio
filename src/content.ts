@@ -112,11 +112,7 @@ const base: Record<Lang, Content> = {
       status: 'פתוח להזדמנויות בפיתוח תוכנה',
       linksLabel: 'אפשר גם כאן',
       email: 'אימייל',
-      proof: [
-        { label: '', value: 'MADORO — אתר תדמית באוויר' },
-        { label: 'פרויקטים באוויר', value: 'שלושה שאפשר לפתוח עכשיו' },
-        { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
-      ],
+      proof: [{ label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' }],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
@@ -203,7 +199,6 @@ const base: Record<Lang, Content> = {
           value:
             'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון\nלימודי Linux Admin | מכללת RT\nלימודי ML-AI Developer | מכללת RT',
         },
-        { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
         { label: 'עבודה עם אנשים', value: 'ממלא מקום מנהל - משמר בתי המשפט' },
         { label: 'שירות ללקוחות', value: 'נותן שירות בתחום הפיתוח והאתרים ללקוחות' },
         { label: 'טכנולוגיות', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
@@ -259,11 +254,7 @@ const base: Record<Lang, Content> = {
       status: 'Open to software development opportunities',
       linksLabel: 'Also here',
       email: 'Email',
-      proof: [
-        { label: '', value: 'MADORO — a business site in production' },
-        { label: 'Live projects', value: 'Three you can open right now' },
-        { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
-      ],
+      proof: [{ label: 'Teaching', value: 'Python instructor, Nitzanim program' }],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
@@ -350,7 +341,6 @@ const base: Record<Lang, Content> = {
           value:
             'B.Sc. in Computer Science, Ashkelon Academic College\nLinux Admin studies | RT College\nML-AI Developer studies | RT College',
         },
-        { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
         { label: 'Working with people', value: 'Acting manager, court security unit' },
         { label: 'Client work', value: 'Provides development and website services to clients' },
         { label: 'Technologies', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
