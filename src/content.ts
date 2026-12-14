@@ -84,7 +84,7 @@ export type Content = {
 const base: Record<Lang, Content> = {
   he: {
     meta: {
-      title: 'אוריאל בן מרקו — Full-Stack | AI Developer',
+      title: 'אוריאל בן מרקו - Full-Stack | AI Developer',
       description:
         'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה',
       name: 'אוריאל בן מרקו',
@@ -114,7 +114,7 @@ const base: Record<Lang, Content> = {
       email: 'אימייל',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
@@ -132,7 +132,7 @@ const base: Record<Lang, Content> = {
     projects: [
       {
         id: 'madoro',
-        name: 'MADORO — אתר תדמית',
+        name: 'MADORO - אתר תדמית',
         kind: 'דף נחיתה ללקוח בתחום החשמל',
         featured: true,
         desc: 'אתר דו־לשוני בעברית ובאנגלית עבור MADORO, חברה להתקנת עמדות טעינה לרכב חשמלי. הפרויקט כלל אפיון עסקי, עיצוב, כתיבת תוכן, פיתוח, פריסה והקמת תשתית לקידום אורגני.',
@@ -169,7 +169,7 @@ const base: Record<Lang, Content> = {
       },
       {
         id: 'together',
-        name: 'Together — יומן משותף לזוגות',
+        name: 'Together - יומן משותף לזוגות',
         kind: 'אפליקציית ווב',
         desc: 'יומן משותף לזוגות, שמרכז במקום אחד משמרות, שיעורים ותוכניות משותפות.',
         bullets: [
@@ -214,7 +214,7 @@ const base: Record<Lang, Content> = {
       note: '',
     },
     footer: {
-      tagline: 'אוריאל בן מרקו — Full-Stack | AI Developer',
+      tagline: 'אוריאל בן מרקו - Full-Stack | AI Developer',
       links: 'קישורים',
       a11yTitle: 'הצהרת נגישות',
       a11y:
@@ -226,7 +226,7 @@ const base: Record<Lang, Content> = {
   },
   en: {
     meta: {
-      title: 'Uriel Ben Marko — Full-Stack | AI Developer',
+      title: 'Uriel Ben Marko - Full-Stack | AI Developer',
       description:
         'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end',
       name: 'Uriel Ben Marko',
@@ -256,7 +256,7 @@ const base: Record<Lang, Content> = {
       email: 'Email',
       proof: [],
       terminal: [
-        { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
+        { cmd: 'whoami', out: 'Uriel Ben Marko - full-stack developer' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
         { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
       ],
@@ -274,7 +274,7 @@ const base: Record<Lang, Content> = {
     projects: [
       {
         id: 'madoro',
-        name: 'MADORO — business website',
+        name: 'MADORO - business website',
         kind: 'Client landing page - electrical sector',
         featured: true,
         desc: 'A bilingual site in Hebrew and English for MADORO, a company that installs EV charging stations. The project covered business definition, design, copywriting, development, deployment, and setting up the groundwork for organic promotion.',
@@ -311,7 +311,7 @@ const base: Record<Lang, Content> = {
       },
       {
         id: 'together',
-        name: 'Together — a shared calendar for couples',
+        name: 'Together - a shared calendar for couples',
         kind: 'Web app',
         desc: 'A shared calendar for couples, bringing shifts, classes and shared plans together in one place.',
         bullets: [
@@ -356,7 +356,7 @@ const base: Record<Lang, Content> = {
       note: '',
     },
     footer: {
-      tagline: 'Uriel Ben Marko — Full-Stack | AI Developer',
+      tagline: 'Uriel Ben Marko - Full-Stack | AI Developer',
       links: 'Links',
       a11yTitle: 'Accessibility statement',
       a11y:

@@ -156,7 +156,7 @@ export function Projects() {
                     sizes="(min-width: 1000px) 46vw, 100vw"
                     width={1600}
                     height={1000}
-                    alt={`${project.name} — ${t.work.shotAlt}`}
+                    alt={`${project.name} - ${t.work.shotAlt}`}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
