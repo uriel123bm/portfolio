@@ -165,7 +165,7 @@ export function Projects() {
                     {project.name.slice(0, 2)}
                   </span>
                 )}
-                <span className="card__kind">{project.kind}</span>
+                {project.kind && <span className="card__kind">{project.kind}</span>}
               </div>
 
               {project.proof && (
@@ -185,7 +185,7 @@ export function Projects() {
               )}
 
               <div className="card__body">
-                <span className="card__eyebrow">{project.kind}</span>
+                {project.kind && <span className="card__eyebrow">{project.kind}</span>}
                 <h3 className="card__title">{project.name}</h3>
                 <p className="card__desc">{project.desc}</p>
 

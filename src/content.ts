@@ -150,7 +150,7 @@ const base: Record<Lang, Content> = {
       {
         id: 'calorie',
         name: 'מחשבון קלוריות ומעקב תזונתי',
-        kind: 'מוצר עצמאי',
+        kind: '',
         desc: 'אפליקציה למעקב תזונתי יומי, שפותחה כמוצר עצמאי וניתנת להתקנה בנייד כ-PWA',
         bullets: [
           'האפליקציה מרכזת מעקב יומי אחר קלוריות, חלבון, פחמימות, שומן, שתייה וצעדים, ומציגה התקדמות מול יעד יומי.',
@@ -292,7 +292,7 @@ const base: Record<Lang, Content> = {
       {
         id: 'calorie',
         name: 'Calorie and nutrition tracker',
-        kind: 'Independent product',
+        kind: '',
         desc: 'A daily nutrition tracking app, built as an independent product and installable on a phone as a PWA',
         bullets: [
           'The app brings daily tracking of calories, protein, carbohydrates, fat, water and steps into one place, and shows progress against a daily target.',
