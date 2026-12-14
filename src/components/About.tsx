@@ -51,11 +51,22 @@ export function About() {
     <section ref={sectionRef} className="section section--about" id="about">
       <div className="container about">
         <header className="section__head" data-reveal>
-          <p className="kicker">{t.about.kicker}</p>
+          {t.about.kicker && <p className="kicker">{t.about.kicker}</p>}
           <h2 className="section__title">{t.about.title}</h2>
         </header>
 
         <div className="about__grid">
+          <figure className="about__portrait" data-reveal>
+            <img
+              src="/img/portrait.webp"
+              width={640}
+              height={640}
+              alt={lang === 'he' ? 'אוריאל בן מרקו, מפתח Full-Stack' : 'Uriel Ben Marko, Full-Stack developer'}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
           <div className="about__text" data-reveal>
             {t.about.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>

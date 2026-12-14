@@ -1,6 +1,7 @@
 import { Providers, useLang } from './i18n';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
+import { Intro } from './components/Intro';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
@@ -17,6 +18,7 @@ function Page() {
 
   return (
     <>
+      <Intro />
       <a className="skip" href="#main">
         {t.nav.skip}
       </a>

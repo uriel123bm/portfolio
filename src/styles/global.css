@@ -36,7 +36,7 @@
 
   --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --step-3: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
-  --display: clamp(2.7rem, 1.1rem + 8.2vw, 7.4rem);
+  --display: clamp(2.6rem, 1rem + 7.4vw, 6rem);
 
   --pad: clamp(1.15rem, 4vw, 3.5rem);
   --nav-h: 68px;
@@ -291,7 +291,7 @@ svg {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: calc(var(--nav-h) + clamp(2.5rem, 9vw, 6rem)) clamp(2.5rem, 9vw, 5.5rem);
+  padding-block: calc(var(--nav-h) + clamp(2rem, 7vw, 4.4rem)) clamp(2rem, 6vw, 3.6rem);
 }
 .hero__glow {
   position: absolute;
@@ -852,7 +852,7 @@ svg {
     grid-template-columns: repeat(2, 1fr);
   }
   .about__grid {
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 220px minmax(0, 1.45fr) minmax(0, 1fr);
     align-items: start;
   }
   .footer__grid {
@@ -907,4 +907,878 @@ svg {
   inset-block-end: 0.95rem;
   inset-inline-start: 1.1rem;
   z-index: 1;
+}
+
+/* =========================================================
+   13. עדכון פורטפוליו — הוכחות בהירו, כרטיסי פרויקט עם תמונה,
+   תפריט מובייל וקישורים בתחתית
+   ========================================================= */
+
+/* הירו: שורת הוכחות קצרה מתחת לסטטוס */
+.hero__proof {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: clamp(1.6rem, 4vw, 2.4rem);
+  padding-top: clamp(1.2rem, 3vw, 1.6rem);
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+}
+.hero__proof li {
+  display: grid;
+  gap: 0.15rem;
+}
+.hero__proof-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero__proof-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(243, 240, 233, 0.82);
+}
+@media (min-width: 700px) {
+  .hero__proof {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 1.4rem;
+  font-size: 0.88rem;
+}
+.hero__links-label {
+  color: rgba(243, 240, 233, 0.42);
+}
+.hero__links a {
+  color: rgba(243, 240, 233, 0.86);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+.hero__links a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* כרטיס פרויקט: רשימת "מה בניתי" */
+.card__bullets {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card__bullets li {
+  position: relative;
+  padding-inline-start: 0.95rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(243, 240, 233, 0.72);
+}
+.card__bullets li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+/* תג "עבודת לקוח" על כרטיס הפרויקט הראשון */
+.card__badge {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.9rem;
+  z-index: 2;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #08090a;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* פרויקט בלי תמונה: מונוגרמה במקום טקסט placeholder */
+.card__media--plain {
+  background:
+    radial-gradient(120% 120% at 80% 0%, rgba(200, 255, 77, 0.14), transparent 60%),
+    linear-gradient(160deg, #16191c, #0b0d0f);
+}
+.card__monogram {
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: rgba(243, 240, 233, 0.16);
+}
+
+/* במצב אופקי הכרטיס גבוה יותר כדי שרשימת השורות תיכנס */
+.work--h .card {
+  height: min(56vh, 500px);
+  grid-template-columns: 1.08fr 0.92fr;
+}
+.work--h .card__desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.work--h .card__bullets li {
+  font-size: 0.83rem;
+}
+.work--h .card__body {
+  gap: 0.6rem;
+  overflow: hidden;
+}
+.work--h .card__media--img::after {
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.1) 0%, rgba(10, 10, 11, 0) 45%);
+}
+
+/* תפריט מובייל */
+.chip--menu {
+  display: inline-grid;
+}
+.nav__mobile {
+  border-top: 1px solid var(--line);
+  background: rgba(8, 9, 10, 0.96);
+  backdrop-filter: blur(14px);
+}
+.nav__mobile[hidden] {
+  display: none;
+}
+.nav__mobile-links {
+  display: grid;
+  gap: 0.1rem;
+  padding-block: 0.7rem 1rem;
+}
+.nav__mobile-links a {
+  padding-block: 0.7rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(243, 240, 233, 0.86);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.nav__mobile-links a:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 780px) {
+  .chip--menu,
+  .nav__mobile {
+    display: none;
+  }
+}
+@media (max-width: 519px) {
+  .nav__cta span {
+    display: none;
+  }
+  .nav__cta {
+    padding-inline: 0.7rem;
+  }
+}
+
+/* קישורים בפאנל צור קשר */
+.panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin-top: 1.1rem;
+  font-size: 0.9rem;
+}
+.panel__links a {
+  color: rgba(243, 240, 233, 0.8);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.panel__links a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ליטוש כרטיסי הפרויקט */
+.card__media--img .card__chrome {
+  display: none;
+}
+.card__shot {
+  object-position: top center;
+}
+.work--h .card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (min-width: 1000px) {
+  .card__media--img .card__badge {
+    inset-block-start: 0.8rem;
+    inset-inline-start: 0.9rem;
+  }
+}
+
+/* במצב אופקי: התגים צמודים לתוכן והקישורים יורדים לתחתית הכרטיס */
+.work--h .tags {
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+}
+.work--h .card__links {
+  margin-top: auto;
+}
+
+/* תיקוני קריאות: תווית הסוג עוברת לגוף הכרטיס, והתוכן נשאר צמוד למעלה */
+.card__eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card__media--img .card__kind,
+.work--h .card__kind {
+  display: none;
+}
+.work--h .card__body {
+  justify-content: flex-start;
+}
+.work--h .card__eyebrow {
+  margin-bottom: 0.1rem;
+}
+
+/* =========================================================
+   14. כרטיס המוצר של מחשבון הקלוריות — תמונת מוצר בשלמותה
+   + צילום מסך אמיתי מתחתיה כהוכחה
+   ========================================================= */
+.card__media--fit {
+  background: #f7ece2;
+}
+.card__media--fit .card__shot {
+  object-fit: contain;
+  object-position: center;
+}
+.card__media--fit::after,
+.work--h .card__media--fit::after {
+  display: none;
+}
+.card__media--fit .card__kind {
+  inset-block-end: 0.85rem;
+  inset-inline-start: 0.85rem;
+  color: rgba(243, 240, 233, 0.92);
+  background: rgba(11, 13, 15, 0.72);
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.card__proof {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  width: 100%;
+}
+.card__proof img {
+  display: block;
+  width: 150px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(243, 240, 233, 0.14);
+}
+.card__proof figcaption {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+/* במצב אופקי: הפס יושב מתחת לתמונה, בעמודה שלה */
+.work--h .card--proof {
+  grid-template-rows: 1fr auto;
+}
+.work--h .card--proof .card__body {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.work--h .card--proof .card__proof {
+  grid-column: 1;
+  grid-row: 2;
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 560px) {
+  .card__proof img {
+    width: 128px;
+    height: 80px;
+  }
+}
+
+/* =========================================================
+   15. טרמינל בפתיחה
+   ========================================================= */
+.term {
+  max-width: 620px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.term__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.term__dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.term__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(243, 240, 233, 0.18);
+}
+.term__dots i:first-child {
+  background: rgba(200, 255, 77, 0.55);
+}
+.term__title {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.term__body {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem 0.9rem 1rem;
+}
+.term__row {
+  display: grid;
+  gap: 0.1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term__prompt {
+  color: var(--accent);
+  margin-inline-end: 0.5ch;
+}
+.term__cmd {
+  color: #f3f0e9;
+}
+.term__ghost {
+  opacity: 0;
+}
+.term__caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.05em;
+  margin-inline-start: 1px;
+  vertical-align: -0.18em;
+  background: var(--accent);
+  animation: term-blink 1.05s steps(1) infinite;
+}
+.term__out {
+  color: var(--muted);
+  padding-inline-start: 2ch;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.term__out.is-shown {
+  opacity: 1;
+}
+@keyframes term-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term__caret {
+    animation: none;
+  }
+  .term__out {
+    transition: none;
+  }
+}
+html[data-motion='off'] .term__caret {
+  animation: none;
+}
+
+/* תווית "מה בניתי" מעל השורות בכל כרטיס */
+.card__built {
+  display: grid;
+  gap: 0.4rem;
+}
+.card__built-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 233, 0.42);
+}
+.work--h .card__built {
+  gap: 0.3rem;
+}
+
+/* =========================================================
+   16. הירו בשתי עמודות במסך רחב: טקסט מימין, טרמינל והוכחות משמאל
+   ========================================================= */
+.hero__grid {
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 2.6rem);
+}
+.hero__side {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+}
+.hero__side .hero__proof,
+.hero__side .hero__links {
+  margin-top: 0;
+  max-width: none;
+}
+@media (min-width: 1000px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(2rem, 4vw, 4.2rem);
+    align-items: center;
+  }
+  .hero__side {
+    align-content: center;
+  }
+  .hero__side .term {
+    max-width: none;
+  }
+}
+
+/* כותרת ההירו בגודל שמתאים לעמודה שלה, ולא לרוחב המסך */
+@media (min-width: 1000px) {
+  .hero__grid .hero__title {
+    font-size: clamp(2rem, 4.3vw, 3.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  .hero__grid .hero__lead {
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1rem);
+    line-height: 1.6;
+    max-width: 42ch;
+  }
+  .hero__side .hero__proof {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding-top: 1rem;
+  }
+  .hero__side .hero__proof li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* כפתורי ההירו במובייל: ראשי ברוחב מלא, שניים מתחתיו */
+@media (max-width: 560px) {
+  .hero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .hero__actions .btn--primary {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  .hero__actions .btn {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   17. מסך הפתיחה — טרמינל בודד שמתרה ועולה
+   ========================================================= */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: var(--bg);
+  transition:
+    transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s ease;
+}
+.intro--leaving {
+  transform: translateY(-100%);
+}
+.intro__stage {
+  transition:
+    transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s ease;
+}
+.intro--leaving .intro__stage {
+  transform: translateY(-3vh) scale(0.97);
+  opacity: 0;
+}
+.intro__term {
+  width: min(620px, 88vw);
+  direction: ltr;
+  border: 1px solid rgba(243, 240, 233, 0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)),
+    #0b0c0e;
+  box-shadow: 0 50px 140px -40px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.intro__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid rgba(243, 240, 233, 0.08);
+}
+.intro__dots {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.intro__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+.intro__dots i:nth-child(1) {
+  background: #ff5f57;
+}
+.intro__dots i:nth-child(2) {
+  background: #febc2e;
+}
+.intro__dots i:nth-child(3) {
+  background: #28c840;
+}
+.intro__title {
+  font-size: 0.8rem;
+  color: rgba(243, 240, 233, 0.42);
+  letter-spacing: 0.02em;
+}
+.intro__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.6rem 1.35rem 1.8rem;
+  direction: ltr;
+  text-align: left;
+}
+.intro__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 0.82rem + 0.55vw, 1.18rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+.intro__sigil {
+  flex: none;
+}
+.intro__line--0 .intro__sigil {
+  color: var(--accent);
+}
+.intro__line--0 .intro__text {
+  color: #f3f0e9;
+}
+.intro__line--1 .intro__sigil,
+.intro__line--1 .intro__text {
+  color: #93c98a;
+}
+.intro__line--2 .intro__sigil,
+.intro__line--2 .intro__text {
+  color: #e2a884;
+}
+.intro__ghost {
+  opacity: 0;
+}
+.intro__caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.16em;
+  background: var(--accent);
+  animation: term-blink 1.05s steps(1) infinite;
+}
+.intro__skip {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(1.1rem, 4vh, 2.2rem);
+  margin-inline: auto;
+  width: fit-content;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid rgba(243, 240, 233, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(243, 240, 233, 0.5);
+  font-size: 0.78rem;
+  opacity: 0;
+  transition: opacity 0.35s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.intro__skip.is-armed {
+  opacity: 1;
+}
+.intro__skip:hover {
+  color: rgba(243, 240, 233, 0.85);
+  border-color: rgba(200, 255, 77, 0.4);
+}
+/* ההירו נכנס אחרי שהמסך עולה */
+html[data-intro='done'] .hero__main,
+html[data-intro='done'] .hero__side {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-intro='done'] .hero__side {
+  animation-delay: 0.08s;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html[data-motion='off'][data-intro='done'] .hero__main,
+html[data-motion='off'][data-intro='done'] .hero__side {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro='done'] .hero__main,
+  html[data-intro='done'] .hero__side {
+    animation: none;
+  }
+  .intro,
+  .intro__stage {
+    transition-duration: 0.28s;
+  }
+  .intro__caret {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   17. מסך הפתיחה — טרמינל בודד שמתרה ועולה
+   ========================================================= */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: var(--bg);
+  transition:
+    transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s ease;
+}
+.intro--leaving {
+  transform: translateY(-100%);
+}
+.intro__stage {
+  transition:
+    transform 0.72s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s ease;
+}
+.intro--leaving .intro__stage {
+  transform: translateY(-3vh) scale(0.97);
+  opacity: 0;
+}
+.intro__term {
+  width: min(560px, 88vw);
+  border: 1px solid rgba(243, 240, 233, 0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)),
+    #0b0c0e;
+  box-shadow: 0 50px 140px -40px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+.intro__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid rgba(243, 240, 233, 0.08);
+}
+.intro__dots {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.intro__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+.intro__dots i:nth-child(1) {
+  background: #ff5f57;
+}
+.intro__dots i:nth-child(2) {
+  background: #febc2e;
+}
+.intro__dots i:nth-child(3) {
+  background: #28c840;
+}
+.intro__title {
+  font-size: 0.8rem;
+  color: rgba(243, 240, 233, 0.42);
+  letter-spacing: 0.02em;
+}
+.intro__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.6rem 1.35rem 1.8rem;
+  direction: ltr;
+  text-align: left;
+}
+.intro__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 0.82rem + 0.55vw, 1.18rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+.intro__sigil {
+  flex: none;
+}
+.intro__line--0 .intro__sigil {
+  color: var(--accent);
+}
+.intro__line--0 .intro__text {
+  color: #f3f0e9;
+}
+.intro__line--1 .intro__sigil,
+.intro__line--1 .intro__text {
+  color: #93c98a;
+}
+.intro__line--2 .intro__sigil,
+.intro__line--2 .intro__text {
+  color: #e2a884;
+}
+.intro__ghost {
+  opacity: 0;
+}
+.intro__caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.16em;
+  background: var(--accent);
+  animation: term-blink 1.05s steps(1) infinite;
+}
+.intro__skip {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(1.1rem, 4vh, 2.2rem);
+  margin-inline: auto;
+  width: fit-content;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid rgba(243, 240, 233, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(243, 240, 233, 0.5);
+  font-size: 0.78rem;
+  opacity: 0;
+  transition: opacity 0.35s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.intro__skip.is-armed {
+  opacity: 1;
+}
+.intro__skip:hover {
+  color: rgba(243, 240, 233, 0.85);
+  border-color: rgba(200, 255, 77, 0.4);
+}
+/* ההירו נכנס אחרי שהמסך עולה */
+html[data-intro='done'] .hero__main,
+html[data-intro='done'] .hero__side {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-intro='done'] .hero__side {
+  animation-delay: 0.08s;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html[data-motion='off'][data-intro='done'] .hero__main,
+html[data-motion='off'][data-intro='done'] .hero__side {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro='done'] .hero__main,
+  html[data-intro='done'] .hero__side {
+    animation: none;
+  }
+  .intro,
+  .intro__stage {
+    transition-duration: 0.28s;
+  }
+  .intro__caret {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   17. תמונת פרוטרט במדור אודות
+   ========================================================= */
+.about__portrait {
+  margin: 0;
+  justify-self: start;
+}
+.about__portrait img {
+  display: block;
+  width: 100%;
+  max-width: 168px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #14161a;
+}
+@media (min-width: 860px) {
+  .about__portrait img {
+    max-width: 220px;
+  }
 }

@@ -2,13 +2,13 @@ import generated from './generated/content.json';
 
 export type Lang = 'he' | 'en';
 
-/** קישורים אמיתיים בלבד. מה שריק = עוד לא סופק, והאתר יציג "למילוי" במקום קישור שבור. */
+/** קישורים אמיתיים בלבד. מה שריק = עוד לא סופק, והאתר פשוט לא יציג אותו. */
 export const LINKS = {
   whatsapp: 'https://wa.me/972524357727',
   email: 'uriel123bm@gmail.com',
   github: 'https://github.com/uriel123bm',
-  linkedin: '', // TODO: קישור לפרופיל LinkedIn
-  cv: '', // TODO: קישור לקורות חיים (PDF)
+  linkedin: 'https://www.linkedin.com/in/uriel-ben-marko/',
+  cv: '/cv.pdf',
 };
 
 export type Project = {
@@ -16,11 +16,19 @@ export type Project = {
   name: string;
   kind: string;
   desc: string;
+  bullets?: string[];
   stack: string[];
   live?: string;
+  liveLabel?: string;
   repo?: string;
-  pending?: string;
+  repoLabel?: string;
   image?: string;
+  image800?: string;
+  /** תמונת מוצר מעוצבת שרואים בשלמותה, בלי חיתוך */
+  fit?: boolean;
+  /** צילום אמיתי מהמוצר, מוצג מתחת לתמונה הראשית כהוכחה */
+  proof?: { src: string; srcSmall: string; label: string; alt: string };
+  featured?: boolean;
 };
 
 export type Content = {
@@ -30,6 +38,8 @@ export type Content = {
     about: string;
     contact: string;
     cta: string;
+    menu: string;
+    close: string;
     langLabel: string;
     motionOn: string;
     motionOff: string;
@@ -42,39 +52,53 @@ export type Content = {
     lead: string;
     cta: string;
     secondary: string;
+    cv: string;
     status: string;
+    linksLabel: string;
+    email: string;
+    proof: { label: string; value: string }[];
+    terminal: { cmd: string; out: string }[];
   };
+  intro: { skip: string };
   marquee: string[];
   work: {
     kicker: string;
     title: string;
-    note: string;
     live: string;
     repo: string;
-    pendingLabel: string;
-    pending: string;
-    shotPlaceholder: string;
+    clientLabel: string;
+    codeLabel: string;
     shotAlt: string;
   };
   projects: Project[];
   about: { kicker: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[] };
   contact: { kicker: string; title: string; lead: string; cta: string; waText: string; emailLabel: string; note: string };
-  footer: { links: string; a11yTitle: string; a11y: string; built: string; rights: string; toTop: string };
+  footer: {
+    tagline: string;
+    links: string;
+    a11yTitle: string;
+    a11y: string;
+    built: string;
+    rights: string;
+    toTop: string;
+  };
 };
 
 const base: Record<Lang, Content> = {
   he: {
     meta: {
-      title: 'אוריאל בן מרקו — פורטפוליו',
+      title: 'אוריאל בן מרקו | מפתח Full-Stack',
       description:
-        'אוריאל בן מרקו — בוגר מדעי המחשב (התמחות AI), בונה אפליקציות ווב מקצה לקצה ב-React, TypeScript ו-Python.',
+        'אוריאל בן מרקו, מפתח Full-Stack. בוגר תואר ראשון במדעי המחשב. פיתוח אתרים ואפליקציות ווב מקצה לקצה: React ו-TypeScript בצד הלקוח, Python, מסדי נתונים ופריסה.',
       name: 'אוריאל בן מרקו',
     },
     nav: {
-      work: 'עבודות',
-      about: 'עליי',
-      contact: 'צור קשר',
+      work: 'פרויקטים',
+      about: 'אודות',
+      contact: 'יצירת קשר',
       cta: 'וואטסאפ',
+      menu: 'תפריט',
+      close: 'סגירת תפריט',
       langLabel: 'החלפת שפה',
       motionOn: 'הפעלת אנימציות',
       motionOff: 'עצירת אנימציות',
@@ -82,98 +106,140 @@ const base: Record<Lang, Content> = {
       skip: 'דלג לתוכן',
     },
     hero: {
-      eyebrow: 'פורטפוליו · 2026',
-      lines: ['בונה אפליקציות', 'ווב מקצה לקצה.'],
-      lead: 'בוגר מדעי המחשב עם התמחות ב-AI. React ו-TypeScript בצד הלקוח, Python בצד השרת, ומוצר שלם שעולה לאוויר: מהמסך הראשון ועד הדאטהבייס.',
-      cta: 'דברו איתי בוואטסאפ',
-      secondary: 'לעבודות',
-      status: 'מחפש תפקיד ראשון בפיתוח',
+      eyebrow: '',
+      lines: ['אוריאל בן מרקו', 'מפתח Full-Stack'],
+      lead: 'בוגר תואר ראשון במדעי המחשב ומפתח Full Stack. מפתח אתרים ואפליקציות מקצה לקצה, מבניית ממשקי משתמש ב־React וב־TypeScript, דרך פיתוח שירותי API ב־Python ועבודה עם מסדי נתונים, ועד לפריסה בסביבת ייצור',
+      cta: 'שליחת הודעה בוואטסאפ',
+      secondary: 'לפרויקטים',
+      cv: 'קורות חיים',
+      status: 'פתוח להזדמנויות בפיתוח תוכנה',
+      linksLabel: 'אפשר גם כאן',
+      email: 'אימייל',
+      proof: [
+        { label: 'פרויקט דגל', value: 'MADORO — אתר תדמית באוויר' },
+        { label: 'פרויקטים באוויר', value: 'שלושה שאפשר לפתוח עכשיו' },
+        { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
+      ],
+      terminal: [
+        { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
+        { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
+        { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
+      ],
     },
+    intro: { skip: 'דלג' },
     marquee: ['React', 'TypeScript', 'Python', 'FastAPI', 'Node.js', 'Django', 'PostgreSQL', 'Docker'],
     work: {
-      kicker: 'עבודות נבחרות',
-      title: 'דברים שבניתי',
-      note: 'כל פרויקט כאן אמיתי. מה שמקושר מוביל לאתר חי או לריפו, ומה שעוד אין לו קישור מסומן "למילוי".',
-      live: 'לאתר החי',
+      kicker: '',
+      title: 'פרויקטים נבחרים',
+      live: 'לראות בפעולה',
       repo: 'קוד ב-GitHub',
-      pendingLabel: 'למילוי',
-      pending: 'קישור יתווסף',
-      shotPlaceholder: 'מקום לצילום מסך של הפרויקט',
+      clientLabel: 'פרויקט דגל',
+      codeLabel: 'מה נבנה',
       shotAlt: 'צילום מסך של הפרויקט',
     },
     projects: [
       {
+        id: 'madoro',
+        name: 'MADORO — אתר תדמית',
+        kind: 'פרויקט דגל',
+        featured: true,
+        desc: 'דף נחיתה ללקוח — אתר דו-לשוני, עברית ואנגלית, עבור מתקין עמדות טעינה לרכב חשמלי.',
+        bullets: [
+          'הפרויקט נבנה מקצה לקצה: עיצוב, פיתוח, תוכן וקידום אורגני. האתר מציג את השירותים ואת הגלריה, ומוביל את הפונה ישירות ל-WhatsApp, במסלול נפרד ללקוחות פרטיים ולפרויקטים עסקיים.',
+          'מעל האתר נבנתה שכבת עריכה שמאפשרת לבעל העסק לעדכן טקסטים ותמונות דרך גיליון Google, בלי לגעת בקוד.',
+          'ביצועים וקידום: דפים מעובדים מראש, תמונות WebP מכווצות, נתונים מובנים לזיהוי העסק בגוגל, מפת אתר ואימות ב-Search Console.',
+        ],
+        stack: ['Vite', 'JavaScript', 'WebP', 'SEO'],
+        live: 'https://madoro-landing.vercel.app/',
+        liveLabel: 'לאתר מדורו',
+        image: '/img/projects/madoro.webp',
+        image800: '/img/projects/madoro-800.webp',
+      },
+      {
         id: 'calorie',
-        name: 'מחשבון קלוריות',
-        kind: 'אפליקציית ווב',
-        desc: 'אפליקציית תזונה בעברית עם מעקב יומי אחרי קלוריות, חלבון, מים וצעדים, מחשבון מתכונים שמזהה ערכים תזונתיים אוטומטית, ותוכנית קלוריות אישית לפי BMR/TDEE. React ו-TypeScript בצד הלקוח, FastAPI בשרת, התחברות עם JWT, ו-PWA שעובד גם בנייד.',
-        stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+        name: 'מחשבון קלוריות ומעקב תזונתי',
+        kind: 'מוצר שלי',
+        desc: 'פיתחתי אפליקציה בעברית למעקב יומי אחר קלוריות, חלבון, שתייה וצעדים. היא מחשבת ערכים תזונתיים למתכונים ומציעה יעד קלורי אישי לפי נתוני המשתמש ורמת הפעילות שלו.',
+        bullets: [
+          'React ו-TypeScript בצד הלקוח, FastAPI ו-PostgreSQL בשרת, התחברות JWT ו-PWA לנייד',
+          'חישוב ערכים תזונתיים: מאגר מקומי, Open Food Facts ונפילה ל-AI',
+          'CI על GitHub, בדיקות אוטומטיות ודיפלוי אוטומטי בכל מיזוג',
+        ],
+        stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'PWA'],
         live: 'https://calorie-calculato.vercel.app/',
+        liveLabel: 'לפתיחת האפליקציה',
         repo: 'https://github.com/uriel123bm/Calorie_Calculato',
+        repoLabel: 'קוד ב-GitHub',
+        // צילום אמיתי מהאפליקציה. כשתמונת המוצר המעוצבת תהיה זמינה: image/image800
+        // אל calorie-product.webp, ומוסיפים fit: true כדי להציג אותה בשלמותה.
+        image: '/img/projects/calorie.webp',
+        image800: '/img/projects/calorie-800.webp',
       },
       {
         id: 'together',
-        name: 'Together — יומן לזוגות',
-        kind: 'מוצר חי',
-        desc: 'יומן משותף לזוגות שמרכז במקום אחד משמרות, שיעורים ותוכניות משותפות. ניהול אירועים אישיים ומשותפים, אירועים חוזרים, תזכורות והתראות על שינויים. React ו-TypeScript בצד הלקוח, FastAPI ו-PostgreSQL בשרת, Web Push להתראות, והכול ארוז ב-Docker.',
+        name: 'Together — יומן משותף לזוגות',
+        kind: 'אפליקציית ווב',
+        desc: 'פיתחתי יומן שמאפשר לבני זוג לתאם משמרות, שיעורים ותוכניות משותפות במקום אחד. היומן תומך באירועים אישיים ומשותפים, באירועים חוזרים, בתזכורות ובהתראות על שינויים.',
+        bullets: [
+          'אירועים אישיים ומשותפים, אירועים חוזרים ותזכורות',
+          'React ו-TypeScript בצד הלקוח, FastAPI ו-PostgreSQL בשרת, Web Push והרצה ב-Docker',
+        ],
         stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'Web Push'],
         live: 'https://togetherapp.ddnsfree.com',
-        // TODO: הריפו של הפרויקט פרטי. כשיהיה ציבורי מוסיפים כאן repo.
-      },
-      {
-        id: 'faces',
-        name: 'זיהוי פנים',
-        kind: 'פרויקט בצוות',
-        desc: 'מערכת לזיהוי פנים ב-Python ו-Django, שפיתחתי והובלתי בצוות של ארבעה סטודנטים.',
-        stack: ['Python', 'Django'],
-        pending: 'וידאו או קישור לריפו',
+        liveLabel: 'לאתר Together',
+        image: '/img/projects/together.webp',
+        image800: '/img/projects/together-800.webp',
       },
     ],
     about: {
-      kicker: 'עליי',
-      title: 'מי אני',
+      kicker: '',
+      title: 'אודות',
       paragraphs: [
-        'בוגר B.Sc. במדעי המחשב עם התמחות בפיתוח AI, במכללה האקדמית אשקלון. את רוב מה שאני יודע עשיתי בפרויקטים: React בצד הלקוח, Python בצד השרת, ו-Docker ו-MongoDB בדרך.',
-        'במקביל ללימודים לימדתי Python בתוכנית ניצנים, ועבדתי כממלא מקום קצין מתקן במשמר בתי המשפט עם צוות של 15 אנשים. ללמד אנשים זה מה שלימד אותי להסביר קוד.',
+        'אני בוגר תואר ראשון במדעי המחשב מהמכללה האקדמית אשקלון. בפרויקטים שלי פיתחתי ממשקי משתמש, שירותי API ומסדי נתונים, והעליתי את האפליקציות לשימוש בפועל.',
+        'הדרכתי תלמידים ב-Python במסגרת תוכנית ניצנים, ובמשמר בתי המשפט ניהלתי צוות של 15 עובדים. ההדרכה וניהול הצוות חיזקו את היכולת שלי להסביר נושאים טכניים בצורה ברורה ולעבוד עם אנשים בעלי רקע שונה.',
       ],
       facts: [
-        { label: 'השכלה', value: 'B.Sc. מדעי המחשב, התמחות AI — המכללה האקדמית אשקלון' },
-        { label: 'הוראה', value: 'מדריך Python, תוכנית ניצנים (2024–2026)' },
-        { label: 'עכשיו', value: 'מחפש תפקיד ראשון בפיתוח תוכנה' },
-        { label: 'כלים', value: 'React · TypeScript · Python · Node.js · Docker' },
+        { label: 'השכלה', value: 'תואר ראשון (B.Sc.) במדעי המחשב, המכללה האקדמית אשקלון' },
+        { label: 'הדרכה', value: 'מדריך Python בתוכנית ניצנים' },
+        { label: 'עבודה עם אנשים', value: 'ממלא מקום קצין מתקן, משמר בתי המשפט — צוות של 15' },
+        { label: 'פרויקט דגל', value: 'MADORO — אתר תדמית באוויר' },
+        { label: 'טכנולוגיות', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
       ],
     },
     contact: {
-      kicker: 'צור קשר',
-      title: 'בואו נדבר',
-      lead: 'מחפשים מפתח ג\'וניור, רוצים להתייעץ על פרויקט, או סתם לשאול שאלה? הוואטסאפ פתוח.',
-      cta: 'שלחו הודעה בוואטסאפ',
+      kicker: '',
+      title: 'יצירת קשר',
+      lead: 'להזדמנויות בתחום פיתוח התוכנה, לשיתופי פעולה או לשאלות על הפרויקטים, אפשר לפנות אליי במייל או בוואטסאפ.',
+      cta: 'שליחת הודעה בוואטסאפ',
       waText: 'היי אוריאל, הגעתי מהפורטפוליו',
-      emailLabel: 'אימייל',
-      note: 'עונה בדרך כלל באותו יום.',
+      emailLabel: 'שליחת מייל',
+      note: '',
     },
     footer: {
+      tagline: 'אוריאל בן מרקו | מפתח Full-Stack',
       links: 'קישורים',
       a11yTitle: 'הצהרת נגישות',
       a11y:
         'האתר נבנה כדי לעבוד עם קורא מסך, ניווט במקלדת וניגודיות תקינה, ומכבד את הגדרת "צמצום תנועה" של מערכת ההפעלה. נתקלתם בבעיה? כתבו לי ואתקן.',
-      built: 'נבנה עם Vite, React, TypeScript ו-GSAP',
+      built: '',
       rights: 'כל הזכויות שמורות',
       toTop: 'חזרה למעלה',
     },
   },
   en: {
     meta: {
-      title: 'Uriel Ben Marko — Portfolio',
+      title: 'Uriel Ben Marko | Full-Stack Developer',
       description:
-        'Uriel Ben Marko — Computer Science graduate (AI specialization) building web apps end to end with React, TypeScript and Python.',
+        'Uriel Ben Marko, full-stack developer. B.Sc. in Computer Science. Websites and web apps end to end: React and TypeScript on the client, Python services, databases and deployment.',
       name: 'Uriel Ben Marko',
     },
     nav: {
-      work: 'Work',
+      work: 'Projects',
       about: 'About',
       contact: 'Contact',
       cta: 'WhatsApp',
+      menu: 'Menu',
+      close: 'Close menu',
       langLabel: 'Switch language',
       motionOn: 'Turn animations on',
       motionOff: 'Turn animations off',
@@ -181,88 +247,127 @@ const base: Record<Lang, Content> = {
       skip: 'Skip to content',
     },
     hero: {
-      eyebrow: 'Portfolio · 2026',
-      lines: ['I build web apps', 'end to end.'],
-      lead: 'Computer Science graduate with an AI specialization. React and TypeScript on the client, Python on the server, and a whole product that actually ships: from the first screen to the database.',
+      eyebrow: '',
+      lines: ['Uriel Ben Marko', 'Full-Stack Developer'],
+      lead: 'A B.Sc. graduate in Computer Science and a Full Stack developer, building sites and applications end to end: from React and TypeScript user interfaces, through Python API services and databases, to deployment in production.',
       cta: 'Message me on WhatsApp',
-      secondary: 'See the work',
-      status: 'Looking for a first developer role',
+      secondary: 'See projects',
+      cv: 'CV',
+      status: 'Open to software development opportunities',
+      linksLabel: 'Also here',
+      email: 'Email',
+      proof: [
+        { label: 'Featured project', value: 'MADORO — a business site in production' },
+        { label: 'Live projects', value: 'Three you can open right now' },
+        { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
+      ],
+      terminal: [
+        { cmd: 'whoami', out: 'Uriel Ben Marko — full-stack developer' },
+        { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
+        { cmd: 'cat stack.txt', out: 'React · TypeScript · Python · FastAPI · PostgreSQL' },
+      ],
     },
+    intro: { skip: 'Skip' },
     marquee: ['React', 'TypeScript', 'Python', 'FastAPI', 'Node.js', 'Django', 'PostgreSQL', 'Docker'],
     work: {
-      kicker: 'Selected work',
-      title: 'Things I built',
-      note: 'Every project here is real. What is linked goes to a live site or a repo, and anything still missing a link is marked "to add".',
-      live: 'Live site',
+      kicker: '',
+      title: 'Selected Projects',
+      live: 'See it in action',
       repo: 'Code on GitHub',
-      pendingLabel: 'To add',
-      pending: 'Link coming',
-      shotPlaceholder: 'Screenshot goes here',
+      clientLabel: 'Featured project',
+      codeLabel: 'What was built',
       shotAlt: 'project screenshot',
     },
     projects: [
       {
+        id: 'madoro',
+        name: 'MADORO — business website',
+        kind: 'Featured project',
+        featured: true,
+        desc: 'A client landing page: a bilingual site, Hebrew and English, for an EV charger installer.',
+        bullets: [
+          'Built end to end: design, development, content and organic promotion. The site presents the services and the gallery, and routes each enquiry straight to WhatsApp, with a separate path for private customers and for business projects.',
+          'An editing layer above the site lets the business owner update texts and images through a Google Sheet without touching code.',
+          'Performance and promotion: prerendered pages, compressed WebP images, structured data so Google recognises the business, a sitemap, and Search Console verification.',
+        ],
+        stack: ['Vite', 'JavaScript', 'WebP', 'SEO'],
+        live: 'https://madoro-landing.vercel.app/',
+        liveLabel: 'Visit MADORO',
+        image: '/img/projects/madoro.webp',
+        image800: '/img/projects/madoro-800.webp',
+      },
+      {
         id: 'calorie',
-        name: 'Calorie Calculator',
-        kind: 'Web app',
-        desc: 'A Hebrew nutrition app with a daily tracker for calories, protein, water and steps, a recipe calculator that resolves nutrition values automatically, and a personal calorie plan from BMR/TDEE. React and TypeScript on the client, FastAPI on the server, JWT auth, and a PWA that works on mobile.',
-        stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+        name: 'Calorie and nutrition tracker',
+        kind: 'My own product',
+        desc: "I built a Hebrew app for tracking calories, protein, water and steps every day. It calculates the nutrition values of recipes and suggests a personal calorie target from the user's details and activity level.",
+        bullets: [
+          'React and TypeScript on the client, FastAPI and PostgreSQL on the server, JWT auth and a PWA for mobile',
+          'Nutrition lookup: a local dataset, Open Food Facts, and an AI fallback',
+          'GitHub CI, automated tests, and an automatic deploy on every merge',
+        ],
+        stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'PWA'],
         live: 'https://calorie-calculato.vercel.app/',
+        liveLabel: 'Open the app',
         repo: 'https://github.com/uriel123bm/Calorie_Calculato',
+        repoLabel: 'Code on GitHub',
+        // Real capture of the app. When the designed product shot is available: point
+        // image/image800 at calorie-product.webp and add fit: true to show it uncropped.
+        image: '/img/projects/calorie.webp',
+        image800: '/img/projects/calorie-800.webp',
       },
       {
         id: 'together',
-        name: 'Together — a calendar for couples',
-        kind: 'Live product',
-        desc: 'A shared calendar for couples that puts shifts, classes and shared plans in one place. Personal and shared events, recurring events, reminders and change notifications. React and TypeScript on the client, FastAPI and PostgreSQL on the server, Web Push for notifications, all of it running in Docker.',
+        name: 'Together — a shared calendar for couples',
+        kind: 'Web app',
+        desc: 'I built a calendar that lets couples coordinate shifts, classes and shared plans in one place. It supports personal and shared events, recurring events, reminders and alerts when something changes.',
+        bullets: [
+          'Personal and shared events, recurring events and reminders',
+          'React and TypeScript on the client, FastAPI and PostgreSQL on the server, Web Push, running in Docker',
+        ],
         stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker', 'Web Push'],
         live: 'https://togetherapp.ddnsfree.com',
-        // TODO: the project repo is private. Add repo here once it is public.
-      },
-      {
-        id: 'faces',
-        name: 'Face Recognition',
-        kind: 'Team project',
-        desc: 'A face recognition system in Python and Django that I built and led with a team of four students.',
-        stack: ['Python', 'Django'],
-        pending: 'Video or repo link',
+        liveLabel: 'Visit Together',
+        image: '/img/projects/together.webp',
+        image800: '/img/projects/together-800.webp',
       },
     ],
     about: {
-      kicker: 'About',
-      title: 'Who I am',
+      kicker: '',
+      title: 'About',
       paragraphs: [
-        'B.Sc. in Computer Science with a specialization in AI development, from Ashkelon Academic College. Most of what I know came from building things: React on the client, Python on the server, Docker and MongoDB along the way.',
-        'Alongside my degree I taught Python in the Nitzanim program, and worked as an acting facility officer at the Israeli Court Guard with a team of 15 people. Teaching is what taught me to explain code.',
+        'I hold a B.Sc. in Computer Science from Ashkelon Academic College. In my projects I built user interfaces, API services and databases, and took the apps through to real use.',
+        'I taught Python to students in the Nitzanim program, and in the court security unit I managed a team of 15. Teaching and managing a team sharpened my ability to explain technical work clearly and to work with people from different backgrounds.',
       ],
       facts: [
-        { label: 'Education', value: 'B.Sc. Computer Science, AI specialization — Ashkelon Academic College' },
-        { label: 'Teaching', value: 'Python instructor, Nitzanim program (2024–2026)' },
-        { label: 'Now', value: 'Looking for a first software role' },
-        { label: 'Tools', value: 'React · TypeScript · Python · Node.js · Docker' },
+        { label: 'Education', value: 'B.Sc. in Computer Science, Ashkelon Academic College' },
+        { label: 'Teaching', value: 'Python instructor, Nitzanim program' },
+        { label: 'Working with people', value: 'Acting facility officer, court security unit — a team of 15' },
+        { label: 'Featured project', value: 'MADORO — a business site in production' },
+        { label: 'Technologies', value: 'React · TypeScript · Python · FastAPI · Node.js · PostgreSQL · Docker' },
       ],
     },
     contact: {
-      kicker: 'Contact',
-      title: 'Let\'s talk',
-      lead: 'Hiring a junior developer, need a second opinion on a project, or just have a question? WhatsApp is open.',
+      kicker: '',
+      title: 'Contact',
+      lead: 'For software development opportunities, collaborations or questions about the projects, email or WhatsApp.',
       cta: 'Send a WhatsApp message',
       waText: 'Hi Uriel, I found you through your portfolio',
-      emailLabel: 'Email',
-      note: 'Usually replies the same day.',
+      emailLabel: 'Send an email',
+      note: '',
     },
     footer: {
+      tagline: 'Uriel Ben Marko | Full-Stack Developer',
       links: 'Links',
       a11yTitle: 'Accessibility statement',
       a11y:
-        'This site is built to work with screen readers, keyboard navigation and proper contrast, and it respects the operating system\'s reduce-motion setting. Found a problem? Write to me and I will fix it.',
-      built: 'Built with Vite, React, TypeScript and GSAP',
+        'This site is built to work with a screen reader, keyboard navigation and proper contrast, and it respects the operating system\'s reduced-motion setting. Found a problem? Write to me and I will fix it.',
+      built: '',
       rights: 'All rights reserved',
       toTop: 'Back to top',
     },
   },
 };
-
 
 /* ---- שכבת תוכן מגיליון Google -------------------------------------------
  * כל ערך שהתקבל מהגיליון מחליף את ברירת המחדל שמעל.

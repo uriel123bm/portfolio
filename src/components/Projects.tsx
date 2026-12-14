@@ -119,7 +119,7 @@ export function Projects() {
     >
       <div className="container work__head" data-reveal={horizontal ? undefined : true}>
         <div>
-          <p className="kicker">{t.work.kicker}</p>
+          {t.work.kicker && <p className="kicker">{t.work.kicker}</p>}
           <h2 className="section__title">{t.work.title}</h2>
         </div>
         <span className="work__counter" ref={counterRef} dir="ltr" aria-hidden="true">
@@ -130,8 +130,12 @@ export function Projects() {
       <div className="work__viewport">
         <div className="work__track" ref={trackRef}>
           {t.projects.map((project, index) => (
-            <article className="card" key={project.id}>
-              <div className={`card__media${isFilled(project.image) ? ' card__media--img' : ''}`}>
+            <article className={`card${project.proof ? ' card--proof' : ''}`} key={project.id}>
+              <div
+                className={`card__media${isFilled(project.image) ? ' card__media--img' : ' card__media--plain'}${
+                  project.fit ? ' card__media--fit' : ''
+                }`}
+              >
                 <span className="card__chrome" aria-hidden="true">
                   <i />
                   <i />
@@ -144,20 +148,57 @@ export function Projects() {
                   <img
                     className="card__shot"
                     src={project.image}
+                    srcSet={
+                      isFilled(project.image800)
+                        ? `${project.image800} 800w, ${project.image} 1600w`
+                        : undefined
+                    }
+                    sizes="(min-width: 1000px) 46vw, 100vw"
+                    width={1600}
+                    height={1000}
                     alt={`${project.name} — ${t.work.shotAlt}`}
-                    loading="lazy"
+                    loading={index === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
                 ) : (
-                  <span className="card__ph">{t.work.shotPlaceholder}</span>
+                  <span className="card__monogram" aria-hidden="true">
+                    {project.name.slice(0, 2)}
+                  </span>
                 )}
                 <span className="card__kind">{project.kind}</span>
               </div>
+
+              {project.proof && (
+                <figure className="card__proof">
+                  <img
+                    src={project.proof.src}
+                    srcSet={`${project.proof.srcSmall} 400w, ${project.proof.src} 800w`}
+                    sizes="140px"
+                    width={400}
+                    height={250}
+                    alt={project.proof.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{project.proof.label}</figcaption>
+                </figure>
+              )}
 
               <div className="card__body">
                 <span className="card__eyebrow">{project.kind}</span>
                 <h3 className="card__title">{project.name}</h3>
                 <p className="card__desc">{project.desc}</p>
+
+                {project.bullets && project.bullets.length > 0 && (
+                  <div className="card__built">
+                    <span className="card__built-label">{t.work.codeLabel}</span>
+                    <ul className="card__bullets">
+                      {project.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <ul className="tags">
                   {project.stack.map((tool) => (
@@ -168,21 +209,15 @@ export function Projects() {
                 <div className="card__links">
                   {isFilled(project.live) && (
                     <a className="link" href={project.live} target="_blank" rel="noreferrer">
-                      {t.work.live}
+                      {project.liveLabel ?? t.work.live}
                       <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   {isFilled(project.repo) && (
                     <a className="link" href={project.repo} target="_blank" rel="noreferrer">
-                      {t.work.repo}
+                      {project.repoLabel ?? t.work.repo}
                       <span aria-hidden="true">↗</span>
                     </a>
-                  )}
-                  {!isFilled(project.live) && !isFilled(project.repo) && (
-                    <span className="todo" title={project.pending}>
-                      <b>{t.work.pendingLabel}</b>
-                      {project.pending ?? t.work.pending}
-                    </span>
                   )}
                 </div>
               </div>
@@ -190,10 +225,6 @@ export function Projects() {
           ))}
         </div>
       </div>
-
-      <p className="container section__note" data-reveal={horizontal ? undefined : true}>
-        {t.work.note}
-      </p>
     </section>
   );
 }

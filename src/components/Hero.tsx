@@ -1,5 +1,6 @@
-import { LINKS } from '../content';
+import { isFilled, LINKS } from '../content';
 import { useLang } from '../i18n';
+import { Terminal } from './Terminal';
 import { WaIcon } from './WaIcon';
 
 export function Hero() {
@@ -10,11 +11,8 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="hero__glow" aria-hidden="true" />
       <div className="container hero__inner">
-        <p className="eyebrow" data-hero-fade>
-          <span className="pulse" aria-hidden="true" />
-          {t.hero.eyebrow}
-        </p>
-
+        <div className="hero__grid">
+          <div className="hero__main">
         <h1 className="hero__title">
           {t.hero.lines.map((line) => (
             <span className="hero__line" data-hero-line key={line}>
@@ -35,12 +33,46 @@ export function Hero() {
           <a className="btn btn--ghost" href="#work">
             {t.hero.secondary}
           </a>
+          {isFilled(LINKS.cv) && (
+            <a className="btn btn--ghost" href={LINKS.cv} target="_blank" rel="noreferrer">
+              {t.hero.cv}
+            </a>
+          )}
         </div>
 
         <p className="hero__status" data-hero-fade>
           <span className="pulse pulse--accent" aria-hidden="true" />
           {t.hero.status}
         </p>
+
+          </div>
+
+          <div className="hero__side">
+        <Terminal />
+
+        <ul className="hero__proof" data-hero-fade>
+          {t.hero.proof.map((item) => (
+            <li key={item.label}>
+              <span className="hero__proof-label">{item.label}</span>
+              <span className="hero__proof-value">{item.value}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hero__links" data-hero-fade>
+          <span className="hero__links-label">{t.hero.linksLabel}</span>
+          <a href={`mailto:${LINKS.email}`}>{t.hero.email}</a>
+          {isFilled(LINKS.linkedin) && (
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          )}
+          <a href={LINKS.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </div>
+          </div>
+        </div>
       </div>
     </section>
   );

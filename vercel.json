@@ -1,0 +1,3 @@
+{
+  "buildCommand": "CONTENT_SOURCE=off npm run build"
+}

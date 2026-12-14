@@ -11,22 +11,22 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <p className="footer__name">{name}</p>
-          <p className="footer__meta">{t.hero.status}</p>
+          <p className="footer__meta">{t.footer.tagline}</p>
         </div>
 
         <nav className="footer__links" aria-label={t.footer.links}>
           <a href={LINKS.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          {isFilled(LINKS.linkedin) ? (
+          {isFilled(LINKS.linkedin) && (
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-          ) : (
-            <span className="todo todo--sm">
-              <b>LinkedIn</b>
-              {t.work.pending}
-            </span>
+          )}
+          {isFilled(LINKS.cv) && (
+            <a href={LINKS.cv} target="_blank" rel="noreferrer">
+              קורות חיים
+            </a>
           )}
           <a href={`mailto:${LINKS.email}`}>{t.contact.emailLabel}</a>
           <a href={LINKS.whatsapp} target="_blank" rel="noreferrer">
@@ -44,7 +44,6 @@ export function Footer() {
         <span>
           © {year} {name}
         </span>
-        <span>{t.footer.built}</span>
         <a href="#top">{t.footer.toTop} ↑</a>
       </div>
     </footer>

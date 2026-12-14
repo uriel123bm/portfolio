@@ -51,6 +51,13 @@ const toImageUrl = (value) => {
 };
 
 const main = async () => {
+  // CONTENT_SOURCE=off — בנייה שמתעלמת מהגיליון ומשתמשת בטקסטים שבתוך הקוד.
+  if (process.env.CONTENT_SOURCE === 'off') {
+    write({ source: 'disabled', fields: {} });
+    console.log('[content] sheet layer disabled, using the copy in the code');
+    return;
+  }
+
   let cfg;
   try {
     cfg = JSON.parse(readFileSync(sourceFile, 'utf8'));
