@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { isFilled } from '../content';
 import { useLang, useMotion } from '../i18n';
+import { SectionHead } from './SectionHead';
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -129,14 +130,16 @@ export function Projects() {
       className={`section work${horizontal ? ' work--h' : ''}`}
       id="work"
     >
-      <div className="container work__head" data-reveal={horizontal ? undefined : true}>
-        <div>
-          {t.work.kicker && <p className="kicker">{t.work.kicker}</p>}
-          <h2 className="section__title">{t.work.title}</h2>
-        </div>
-        <span className="work__counter" ref={counterRef} dir="ltr" aria-hidden="true">
-          01 / {String(t.projects.length).padStart(2, '0')}
-        </span>
+      <div className="container work__head">
+        <SectionHead
+          title={t.work.title}
+          note={t.work.headNote}
+          aside={
+            <span className="work__counter" ref={counterRef} dir="ltr" aria-hidden="true">
+              01 / {String(t.projects.length).padStart(2, '0')}
+            </span>
+          }
+        />
       </div>
 
       <div className="work__viewport">
@@ -205,6 +208,8 @@ export function Projects() {
                 {project.kind && <span className="card__eyebrow">{project.kind}</span>}
                 <h3 className="card__title">{project.name}</h3>
                 <p className="card__desc">{keepHyphenated(project.desc)}</p>
+
+                <p className="card__outcome">{project.outcome}</p>
 
                 {project.bullets && project.bullets.length > 0 && (
                   <div className="card__built">

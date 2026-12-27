@@ -14,6 +14,8 @@ export type Project = {
   name: string;
   kind: string;
   desc: string;
+  /** שורת התוצאה: משפט קצר שאומר מה יצא מהפרויקט */
+  outcome: string;
   bullets?: string[];
   stack: string[];
   live?: string;
@@ -55,6 +57,8 @@ export type Content = {
     linksLabel: string;
     email: string;
     proof: { label: string; value: string }[];
+    stackLabel: string;
+    stack: { label: string; tech: string }[];
     terminal: { cmd: string; out: string; outShort?: string }[];
   };
   intro: { skip: string };
@@ -62,13 +66,20 @@ export type Content = {
   work: {
     kicker: string;
     title: string;
+    headNote: string[];
     live: string;
     repo: string;
     codeLabel: string;
     shotAlt: string;
   };
   projects: Project[];
-  about: { kicker: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[] };
+  about: {
+    kicker: string;
+    title: string;
+    headNote: string[];
+    paragraphs: string[];
+    facts: { label: string; value: string }[];
+  };
   contact: { kicker: string; title: string; lead: string; cta: string; waText: string; emailLabel: string; note: string };
   footer: {
     tagline: string;
@@ -113,6 +124,13 @@ const base: Record<Lang, Content> = {
       linksLabel: 'אפשר גם כאן',
       email: 'אימייל',
       proof: [],
+      stackLabel: 'איך זה בנוי',
+      stack: [
+        { label: 'דפדפן', tech: 'React + TypeScript' },
+        { label: 'API', tech: 'FastAPI' },
+        { label: 'בסיס נתונים', tech: 'PostgreSQL' },
+        { label: 'שכבת AI', tech: 'OpenAI' },
+      ],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer', outShort: 'Uriel Ben Marko - Full-Stack | AI' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
@@ -124,6 +142,7 @@ const base: Record<Lang, Content> = {
     work: {
       kicker: '',
       title: 'פרויקטים',
+      headNote: ['כל פרויקט כאן עלה לאוויר.', 'מהאפיון והעיצוב, דרך הקוד, ועד לפריסה.'],
       live: 'לראות בפעולה',
       repo: 'קוד ב-GitHub',
       codeLabel: 'מה נבנה',
@@ -136,6 +155,7 @@ const base: Record<Lang, Content> = {
         kind: 'דף נחיתה ללקוח בתחום החשמל',
         featured: true,
         desc: 'אתר עבור MADORO, חברה להתקנת עמדות טעינה לרכב חשמלי. הפרויקט כלל אפיון עסקי, עיצוב, פיתוח, פריסה והקמת תשתית לקידום אורגני.',
+        outcome: 'אתר חי ללקוח, ובעל העסק מעדכן אותו בלי לגעת בקוד',
         bullets: [
           'האתר תוכנן בחשיבה עסקית - להפוך התעניינות לפנייה רלוונטית',
           'דפי השירות מסבירים מה MADORO מציעה, והמבקרים יכולים לפנות ישירות ב-WhatsApp במסלול המתאים.',
@@ -154,6 +174,7 @@ const base: Record<Lang, Content> = {
         name: 'מחשבון קלוריות, מעקב תזונה ואימונים',
         kind: '',
         desc: 'אפליקציה למעקב תזונה יומי, שפותחה כמוצר עצמאי וניתנת להתקנה בנייד כ-PWA.',
+        outcome: 'מוצר חי עם 446 בדיקות אוטומטיות בכל שינוי',
         bullets: [
           'האפליקציה מרכזת מעקב יומי אחר מאזן קלורי והתקדמות אימונים.',
           'חישוב ערכים תזונתיים בעזרת AI.',
@@ -176,6 +197,7 @@ const base: Record<Lang, Content> = {
         name: 'Together - יומן משותף',
         kind: 'אפליקציית ווב',
         desc: 'יומן משותף לזוגות או שותפים שמרכז הכל במקום אחד',
+        outcome: 'רץ בייצור עם Docker וסנכרון בין בעלי היומן',
         bullets: [
           'ניהול יומן אישי ומשותף, אירועים חוזרים ותזכורות, סנכרון בין בעלי היומן.',
           'הצד הלקוח ב-React ו-TypeScript, השרת ב-FastAPI עם PostgreSQL, ארוז ב-Docker.',
@@ -190,6 +212,7 @@ const base: Record<Lang, Content> = {
     about: {
       kicker: '',
       title: 'אודות',
+      headNote: ['פחות הצהרות, יותר מה שאפשר לבדוק.', 'השכלה, ניסיון בניהול ובהוראה, ועבודה מול לקוחות.'],
       paragraphs: [
         'בוגר תואר ראשון במדעי המחשב.',
         'במהלך הפרויקטים עסקתי בפיתוח מקצה לקצה, אפיון המוצר, בניית ממשקי משתמש ושירותי API, דרך תכנון מסדי נתונים, ועד לפריסת האפליקציות בסביבת ייצור.',
@@ -259,6 +282,13 @@ const base: Record<Lang, Content> = {
       linksLabel: 'Also here',
       email: 'Email',
       proof: [],
+      stackLabel: 'How it is built',
+      stack: [
+        { label: 'Browser', tech: 'React + TypeScript' },
+        { label: 'API', tech: 'FastAPI' },
+        { label: 'Database', tech: 'PostgreSQL' },
+        { label: 'AI layer', tech: 'OpenAI' },
+      ],
       terminal: [
         { cmd: 'whoami', out: 'Uriel Ben Marko - Full-Stack | AI Developer', outShort: 'Uriel Ben Marko - Full-Stack | AI' },
         { cmd: 'ls ~/projects', out: 'madoro  calorie  together' },
@@ -270,6 +300,7 @@ const base: Record<Lang, Content> = {
     work: {
       kicker: '',
       title: 'Projects',
+      headNote: ['Every project here is live.', 'From definition and design, through the code, to deployment.'],
       live: 'See it in action',
       repo: 'Code on GitHub',
       codeLabel: 'What was built',
@@ -282,6 +313,7 @@ const base: Record<Lang, Content> = {
         kind: 'Client landing page - electrical sector',
         featured: true,
         desc: 'A site for MADORO, a company that installs EV charging stations. The project covered business definition, design, development, deployment, and setting up the groundwork for organic promotion.',
+        outcome: 'A live client site, and the owner updates it without touching code',
         bullets: [
           'The site was designed with business thinking - turning interest into a relevant enquiry.',
           'The service pages explain what MADORO offers, and visitors can contact MADORO directly on WhatsApp through the path that fits.',
@@ -300,6 +332,7 @@ const base: Record<Lang, Content> = {
         name: 'Calorie, nutrition and training tracker',
         kind: '',
         desc: 'A daily nutrition tracking app, built as an independent product and installable on a phone as a PWA.',
+        outcome: 'A live product with 446 automated tests on every change',
         bullets: [
           'The app brings daily tracking of calorie balance and training progress into one place.',
           'Nutrition values calculated with AI.',
@@ -322,6 +355,7 @@ const base: Record<Lang, Content> = {
         name: 'Together - a shared calendar',
         kind: 'Web app',
         desc: 'A shared calendar for couples or partners that brings everything together in one place.',
+        outcome: 'Runs in production with Docker and sync between owners',
         bullets: [
           'Managing a personal and shared calendar, recurring events and reminders, and sync between the calendar owners.',
           'The client in React and TypeScript, the server in FastAPI with PostgreSQL, packaged in Docker.',
@@ -336,6 +370,7 @@ const base: Record<Lang, Content> = {
     about: {
       kicker: '',
       title: 'About',
+      headNote: ['Less talk, more that can be checked.', 'Education, management and teaching experience, and client work.'],
       paragraphs: [
         'I hold a B.Sc. in Computer Science.',
         'Across my projects I worked end to end: product definition, building user interfaces and API services, database design, through to deploying the applications in a production environment.',

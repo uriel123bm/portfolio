@@ -1,5 +1,6 @@
 import { isFilled, LINKS } from '../content';
 import { useLang } from '../i18n';
+import { SectionHead } from './SectionHead';
 import { WaIcon } from './WaIcon';
 
 export function Contact() {
@@ -10,9 +11,7 @@ export function Contact() {
     <section className="section" id="contact">
       <div className="container">
         <div className="panel" data-reveal>
-          {t.contact.kicker && <p className="kicker">{t.contact.kicker}</p>}
-          <h2 className="panel__title">{t.contact.title}</h2>
-          <p className="panel__lead">{t.contact.lead}</p>
+          <SectionHead title={t.contact.title} note={[t.contact.lead]} />
 
           <div className="panel__actions">
             <a className="btn btn--primary btn--lg" href={waHref} target="_blank" rel="noreferrer">

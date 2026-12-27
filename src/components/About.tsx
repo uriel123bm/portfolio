@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useLang, useMotion } from '../i18n';
+import { SectionHead } from './SectionHead';
 
 /** מפצל פסקה למילים, כדי שאפשר יהיה להאיר אותן אחת-אחת בגלילה. */
 function Words({ text }: { text: string }) {
@@ -50,10 +51,7 @@ export function About() {
   return (
     <section ref={sectionRef} className="section section--about" id="about">
       <div className="container about">
-        <header className="section__head" data-reveal>
-          {t.about.kicker && <p className="kicker">{t.about.kicker}</p>}
-          <h2 className="section__title">{t.about.title}</h2>
-        </header>
+        <SectionHead title={t.about.title} note={t.about.headNote} />
 
         <div className="about__grid">
           <figure className="about__portrait" data-reveal>

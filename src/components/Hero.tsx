@@ -1,6 +1,7 @@
 import { isFilled, LINKS } from '../content';
 import { useLang } from '../i18n';
 import { Terminal } from './Terminal';
+import { StackDiagram } from './StackDiagram';
 import { WaIcon } from './WaIcon';
 
 export function Hero() {
@@ -62,6 +63,8 @@ export function Hero() {
 
           <div className="hero__side">
         <Terminal />
+
+        <StackDiagram />
 
         {t.hero.proof.length > 0 && (
           <ul className="hero__proof" data-hero-fade>
